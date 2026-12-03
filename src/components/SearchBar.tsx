@@ -154,6 +154,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             onFocus={handleInputFocus}
             onBlur={handleInputBlur}
             placeholder={placeholder}
+            aria-label={placeholder}
             className={`flex-1 min-w-0 border-none outline-none rounded-full bg-transparent dark:text-dark-text ${compact ? 'px-2.5 py-2 text-xs sm:text-sm' : 'px-4 py-3 sm:py-4 text-base sm:text-lg'}`}
             disabled={loading}
             autoComplete="off"
@@ -170,6 +171,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                 }}
                 className="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-400 hover:text-gray-600 dark:hover:text-dark-text transition-colors duration-200"
                 title="Clear search"
+                aria-label="Clear search"
               >
                 <X className={`${compact ? 'w-4 h-4' : 'w-5 h-5'}`} />
               </button>
@@ -192,6 +194,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               }`}
               title="Filters & settings"
               aria-label="Filters and search settings"
+              aria-expanded={onToggleSettings ? isSettingsOpen : showFilters}
             >
               <SlidersHorizontal className={`${compact ? 'w-4 h-4' : 'w-5 h-5'}`} />
             </button>
@@ -202,6 +205,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               disabled={loading}
               className="p-1.5 sm:p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 group"
               title="Use current location"
+              aria-label="Use current location"
             >
               {loading ? (
                 <Loader2 className={`${compact ? 'w-4 h-4' : 'w-5 h-5'} text-blue-600 dark:text-dark-primary animate-spin`} />

@@ -93,6 +93,7 @@ const HomePage: React.FC<HomePageProps> = ({
         <div className="absolute top-4 right-4 z-20">
           <button
             onClick={toggleTheme}
+            aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
             className="p-3 bg-white/80 dark:bg-dark-card/80 backdrop-blur-md hover:bg-white dark:hover:bg-dark-card rounded-2xl shadow-sm border border-slate-200 dark:border-dark-border transition-all duration-200"
           >
             {theme === 'light' ? (

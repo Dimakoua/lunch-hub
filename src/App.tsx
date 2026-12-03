@@ -843,8 +843,8 @@ function App() {
           />
         </Routes>
       </Suspense>
-      {/* Hide footer when map view is active to keep map full screen */}
-      {viewMode !== 'map' && <Footer />}
+      {/* Hide footer when map view is active on a map route to keep map full screen */}
+      {!(viewMode === 'map' && ['/', '/map'].includes(pageLocation.pathname)) && <Footer />}
     </div>
   );
 }

@@ -31,7 +31,11 @@ export const CookieConsent: React.FC<CookieConsentProps> = ({ onAccept, onDeclin
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-[9999] bg-white/95 dark:bg-dark-card/95 backdrop-blur-md border-t border-gray-200 dark:border-dark-border shadow-xl px-4 py-3 animate-slide-up">
+    <div
+      role="region"
+      aria-label="Cookie consent"
+      className="fixed bottom-16 lg:bottom-0 inset-x-0 z-[9998] bg-white/95 dark:bg-dark-card/95 backdrop-blur-md border-t border-gray-200 dark:border-dark-border shadow-xl px-4 py-3 animate-slide-up"
+    >
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
         <div className="flex items-center gap-2.5 text-gray-700 dark:text-dark-text">
           <Cookie className="w-4 h-4 text-amber-500 flex-shrink-0" />

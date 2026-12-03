@@ -44,8 +44,14 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
       setDragOffsetY(0);
       setIsDragging(false);
       dragStartYRef.current = null;
+      return;
     }
-  }, [open]);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open, onClose]);
 
   if (!open || typeof document === 'undefined') return null;
 

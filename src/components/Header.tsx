@@ -17,16 +17,14 @@ export const Header: React.FC<HeaderProps> = ({ theme, toggleTheme }) => {
 
   return (
     <header className="bg-white dark:bg-gray-800 shadow-md py-4 px-6 flex justify-between items-center">
-      <div className="flex items-center gap-3">
+      <Link to="/" className="flex items-center gap-3">
         <div className="bg-gradient-to-r from-blue-600 to-emerald-600 dark:from-dark-primary dark:to-orange-500 rounded-xl p-2">
           <MapPin className="w-6 h-6 text-white" />
         </div>
-        <Link to="/">
-          <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-emerald-600 dark:from-dark-primary dark:to-orange-500 bg-clip-text text-transparent cursor-pointer">
-            {t('app_title')}
-          </div>
-        </Link>
-      </div>
+        <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-emerald-600 dark:from-dark-primary dark:to-orange-500 bg-clip-text text-transparent cursor-pointer">
+          {t('app_title')}
+        </div>
+      </Link>
       <nav className="flex items-center space-x-4">
         <Link to="/guide" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200">
           Guides
@@ -44,6 +42,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, toggleTheme }) => {
         </select> */}
         <button
           onClick={toggleTheme}
+          aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors duration-200 theme-toggle-button"
         >
           {theme === 'light' ? (

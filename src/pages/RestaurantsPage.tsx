@@ -602,14 +602,16 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
     </div>
   );
 
-  const tabBase = 'px-2 sm:px-3 py-2 rounded-full font-medium transition-all duration-200 flex items-center gap-1.5 text-[11px] sm:text-sm min-w-0';
+  const tabBase = 'px-2 sm:px-3 py-1.5 sm:py-2 rounded-full font-medium transition-all duration-200 flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-sm min-w-0';
   const tabInactive = 'bg-white dark:bg-dark-card text-gray-600 dark:text-dark-text-secondary hover:bg-gray-50 dark:hover:bg-gray-700 border border-gray-200 dark:border-dark-border';
 
   const viewModeTabs = (
     <div className="fixed left-3 right-3 bottom-20 z-[9999] flex justify-center lg:left-1/2 lg:right-auto lg:-translate-x-1/2 lg:transform lg:bottom-8">
-      <div data-tour-target="view-mode-tabs" className="max-w-[calc(100vw-1.5rem)] lg:w-auto lg:max-w-xl flex items-center justify-center gap-0.5 bg-white/95 dark:bg-dark-card/95 backdrop-blur-md rounded-full shadow-xl px-1.5 py-1 border border-gray-200/70 dark:border-dark-border/70 overflow-hidden">
+      <div role="tablist" aria-label="View modes" data-tour-target="view-mode-tabs" className="max-w-[calc(100vw-1.5rem)] lg:w-auto lg:max-w-xl flex items-center justify-center gap-0.5 bg-white/95 dark:bg-dark-card/95 backdrop-blur-md rounded-full shadow-xl px-1.5 py-1 border border-gray-200/70 dark:border-dark-border/70 overflow-hidden">
       <button
         onClick={() => setViewMode('map')}
+        aria-label="Map view"
+        aria-current={viewMode === 'map' ? 'page' : undefined}
         className={`${tabBase} ${
           viewMode === 'map'
             ? 'bg-gradient-to-r from-blue-600 to-blue-700 dark:from-dark-primary dark:to-orange-600 text-white shadow-md'
@@ -617,11 +619,13 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
         }`}
       >
         <MapPin className="w-4 h-4" />
-        <span className="hidden sm:inline">Map</span>
+        <span>Map</span>
       </button>
       <button
         data-tour-target="list-tab"
         onClick={() => setViewMode('list')}
+        aria-label="List view"
+        aria-current={viewMode === 'list' ? 'page' : undefined}
         className={`${tabBase} ${
           viewMode === 'list'
             ? 'bg-gradient-to-r from-blue-600 to-blue-700 dark:from-dark-primary dark:to-orange-600 text-white shadow-md'
@@ -629,11 +633,13 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
         }`}
       >
         <List className="w-4 h-4" />
-        <span className="hidden sm:inline">List</span>
+        <span>List</span>
       </button>
       <span data-tour-target="fun-picks-tabs" className="contents">
       <button
         onClick={() => setViewMode('random')}
+        aria-label="Random picker"
+        aria-current={viewMode === 'random' ? 'page' : undefined}
         className={`${tabBase} ${
           viewMode === 'random'
             ? 'bg-gradient-to-r from-purple-600 to-purple-700 text-white shadow-md'
@@ -641,10 +647,12 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
         }`}
       >
         <Shuffle className="w-4 h-4" />
-        <span className="hidden sm:inline">Random</span>
+        <span>Random</span>
       </button>
       <button
         onClick={() => setViewMode('wheel')}
+        aria-label="Spin wheel"
+        aria-current={viewMode === 'wheel' ? 'page' : undefined}
         className={`${tabBase} ${
           viewMode === 'wheel'
             ? 'bg-gradient-to-r from-emerald-600 to-emerald-700 text-white shadow-md'
@@ -652,11 +660,13 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
         }`}
       >
         <RotateCcw className="w-4 h-4" />
-        <span className="hidden sm:inline">Wheel</span>
+        <span>Wheel</span>
       </button>
       </span>
       <button
         onClick={() => setViewMode('history')}
+        aria-label="Visited history"
+        aria-current={viewMode === 'history' ? 'page' : undefined}
         className={`${tabBase} ${
           viewMode === 'history'
             ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md'
@@ -665,19 +675,21 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
         data-tour-target="history-tab"
       >
         <History className="w-4 h-4" />
-        <span className="hidden sm:inline">History</span>
+        <span>History</span>
       </button>
       <button
         onClick={() => setViewMode('poll')}
+        aria-label="Team Poll"
+        aria-current={viewMode === 'poll' ? 'page' : undefined}
         className={`${tabBase} relative ${
           viewMode === 'poll'
             ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md'
             : 'text-blue-600 dark:text-blue-400 bg-blue-50/80 dark:bg-blue-950/40 hover:bg-blue-100 font-bold'
         }`}
       >
-        <span className="flex items-center gap-1.5">
+        <span className="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1.5">
           <Share2 className="w-4 h-4" />
-          <span className="hidden sm:inline">Team Poll</span>
+          <span>Poll</span>
         </span>
         <span className="absolute -top-1.5 -right-1.5 px-1.5 py-0.2 bg-gradient-to-r from-amber-500 to-rose-500 text-white text-[8px] font-black rounded-full uppercase tracking-wider shadow-sm animate-pulse">
           HOT
@@ -762,14 +774,6 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
             data-tour-target="map-container"
             className="fixed inset-0 z-40"
           >
-            {!isExactLocation && onCurrentLocation && (
-              <button
-                onClick={() => onCurrentLocation()}
-                className="absolute top-3 sm:top-4 left-1/2 -translate-x-1/2 z-[9999] bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95 border border-amber-300/40"
-              >
-                <span>📍 Showing {locationLabel} — Tap to use my exact location</span>
-              </button>
-            )}
             {/* Full-screen map */}
             <div className="absolute inset-0">
               <MapView 
@@ -816,6 +820,15 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
                       />
                     )}
                   </div>
+
+                  {!isExactLocation && onCurrentLocation && (
+                    <button
+                      onClick={() => onCurrentLocation()}
+                      className="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-[11px] sm:text-xs px-3 py-1.5 flex items-center justify-center gap-1.5 transition-colors border-b border-amber-400/30"
+                    >
+                      <span>📍 Showing {locationLabel} — Tap for exact location</span>
+                    </button>
+                  )}
 
                   {/* Quick Lunch Filter Pills */}
                   <div className="px-2 py-1 flex items-center gap-1 overflow-x-auto border-b border-gray-100 dark:border-gray-700/50 bg-gray-50/30 dark:bg-gray-800/20 text-[10px]">

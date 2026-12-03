@@ -26,6 +26,15 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({ isOpen, onClose,
     }
   }, [isOpen, restaurant]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen || !restaurant) return null;
 
   const handleShare = async () => {
@@ -52,11 +61,20 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({ isOpen, onClose,
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-md z-[99999] flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-3xl max-w-md w-full overflow-hidden shadow-2xl animate-fade-in flex flex-col max-h-[90vh]">
+    <div
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="share-card-modal-title"
+      className="fixed inset-0 bg-slate-950/60 backdrop-blur-md z-[99999] flex items-center justify-center p-4"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-3xl max-w-md w-full overflow-hidden shadow-2xl animate-fade-in flex flex-col max-h-[90vh]"
+      >
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-100 dark:border-dark-border flex items-center justify-between flex-shrink-0">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-dark-text">Share Lunch Spot</h3>
+          <h3 id="share-card-modal-title" className="text-lg font-bold text-slate-900 dark:text-dark-text">Share Lunch Spot</h3>
           <button
             onClick={onClose}
             className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-gray-800 text-slate-400 hover:text-slate-600 dark:hover:text-dark-text transition"

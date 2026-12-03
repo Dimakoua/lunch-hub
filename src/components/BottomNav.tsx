@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, MapPin, BookOpen } from 'lucide-react';
+import { Compass, MapPin, BookOpen } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 export const BottomNav: React.FC = () => {
@@ -39,11 +39,12 @@ export const BottomNav: React.FC = () => {
         </Link>
         <Link 
           to="/guide" 
+          aria-current={location.pathname.startsWith('/guide') ? 'page' : undefined}
           className={`flex flex-col items-center gap-1 transition-colors ${
             location.pathname.startsWith('/guide') ? 'text-blue-600 dark:text-orange-500' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
           }`}
         >
-          <Home className="w-5 h-5" />
+          <Compass className="w-5 h-5" />
           <span className="text-[10px] font-medium uppercase tracking-wider">Guides</span>
         </Link>
         <Link 
