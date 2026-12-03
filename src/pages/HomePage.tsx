@@ -34,6 +34,10 @@ const HomePage: React.FC<HomePageProps> = ({
   const localBusinessSchema = generateLocalBusinessSchema(origin);
   const faqSchema = generateFAQSchema([
     {
+      question: 'Where should I go for lunch today?',
+      answer: 'Enter your address or tap Use Current Location on Lunch Hub to see nearby restaurants on a live map, filter by Open Now or cuisine, or spin the lunch wheel to pick a spot in seconds.',
+    },
+    {
       question: 'How do I search for restaurants?',
       answer: 'Enter your location or use current location, then select a search radius and filters to explore restaurants nearby.',
     },
@@ -64,12 +68,12 @@ const HomePage: React.FC<HomePageProps> = ({
   return (
     <main className="min-h-screen relative overflow-hidden bg-slate-50 dark:bg-dark-background">
       <Helmet>
-        <title>Lunch Hub - Discover Best Restaurants Near You for Lunch</title>
-        <meta name="description" content="Discover amazing lunch restaurants near you. Use our random picker, spin wheel, or map to find your next favorite meal in seconds!" />
-        <meta name="keywords" content="lunch picker, find restaurants near me, random restaurant generator, lunch hub, where to eat, restaurant map" />
+        <title>Where to Go for Lunch? | Lunch Hub — Map, Spin Wheel &amp; Group Polls</title>
+        <meta name="description" content="Not sure where to eat lunch? Find nearby restaurants on our live map, spin the lunch wheel, vote in group polls, or browse curated Toronto lunch deals." />
+        <meta name="keywords" content="where to go for lunch, where to eat lunch, lunch picker, find restaurants near me, random restaurant generator, lunch hub, restaurant map" />
         <link rel="canonical" href={`${origin}${pageLocation.pathname === '/' ? '/' : pageLocation.pathname}`} />
-        <meta property="og:title" content="Lunch Hub - Discover Best Restaurants Near You" />
-        <meta property="og:description" content="Take the stress out of lunch. Discover nearby eateries with our interactive map and fun decision tools." />
+        <meta property="og:title" content="Where to Go for Lunch? | Lunch Hub — Map, Spin Wheel & Group Polls" />
+        <meta property="og:description" content="Not sure where to eat lunch? Find nearby restaurants on our live map, spin the lunch wheel, or vote in group polls." />
         <meta property="og:url" content={`${origin}${pageLocation.pathname === '/' ? '/' : pageLocation.pathname}`} />
         <script type="application/ld+json">
           {renderSchema(localBusinessSchema)}
@@ -116,7 +120,7 @@ const HomePage: React.FC<HomePageProps> = ({
           </h1>
           
           <p className="text-xl sm:text-2xl text-slate-500 dark:text-dark-text-secondary max-w-2xl mx-auto font-medium leading-relaxed">
-            Stop scrolling. Start eating. Discover amazing restaurants near you with our live map and decision tools.
+            Not sure where to go for lunch? Stop scrolling and start eating—discover amazing restaurants near you with our live map, spin wheel, and group polls.
           </p>
         </div>
 
@@ -141,7 +145,7 @@ const HomePage: React.FC<HomePageProps> = ({
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 max-w-6xl w-full mb-20">
-          <Link to="/" className="group bg-white dark:bg-dark-card p-10 rounded-[2.5rem] border border-slate-200 dark:border-dark-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all block text-left">
+          <Link to="/restaurants" className="group bg-white dark:bg-dark-card p-10 rounded-[2.5rem] border border-slate-200 dark:border-dark-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all block text-left">
             <div className="w-14 h-14 bg-blue-50 dark:bg-dark-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <MapPin className="w-7 h-7 text-blue-600 dark:text-dark-primary" />
             </div>
@@ -151,7 +155,7 @@ const HomePage: React.FC<HomePageProps> = ({
             </h3>
             <p className="text-slate-500 dark:text-dark-text-secondary font-medium">Find restaurants within walking distance of your current position.</p>
           </Link>
-          <Link to="/" className="group bg-white dark:bg-dark-card p-10 rounded-[2.5rem] border border-slate-200 dark:border-dark-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all block text-left">
+          <Link to="/restaurants" className="group bg-white dark:bg-dark-card p-10 rounded-[2.5rem] border border-slate-200 dark:border-dark-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all block text-left">
             <div className="w-14 h-14 bg-purple-50 dark:bg-purple-900/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Shuffle className="w-7 h-7 text-purple-600 dark:text-purple-400" />
             </div>
@@ -161,7 +165,7 @@ const HomePage: React.FC<HomePageProps> = ({
             </h3>
             <p className="text-slate-500 dark:text-dark-text-secondary font-medium">Let our high-speed picker choose your next meal when you're indecisive.</p>
           </Link>
-          <Link to="/" className="group bg-white dark:bg-dark-card p-10 rounded-[2.5rem] border border-slate-200 dark:border-dark-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all block text-left">
+          <Link to="/restaurants" className="group bg-white dark:bg-dark-card p-10 rounded-[2.5rem] border border-slate-200 dark:border-dark-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all block text-left">
             <div className="w-14 h-14 bg-emerald-50 dark:bg-emerald-900/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <RotateCcw className="w-7 h-7 text-emerald-600 dark:text-emerald-400" />
             </div>

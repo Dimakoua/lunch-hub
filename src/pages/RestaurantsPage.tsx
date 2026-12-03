@@ -704,12 +704,19 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-dark-background pb-24 lg:pb-0">
       <Helmet>
-        <title>Lunch Hub - Live Map & Restaurants Near You</title>
-        <meta name="description" content={`Found ${restaurants.length} restaurants near you. Explore on our interactive live map, browse the list, or use our decision spinner!`} />
-        <meta name="keywords" content="restaurants near me, lunch map, restaurant map, find food, nearby eateries, lunch hub" />
+        <title>Where to Eat Lunch Near You — Live Restaurant Map | Lunch Hub</title>
+        <meta
+          name="description"
+          content={
+            restaurants.length > 0
+              ? `Found ${restaurants.length} lunch spots near you. Explore on our interactive live map, filter by cuisine or Open Now, or spin the wheel!`
+              : 'Explore nearby lunch spots on our interactive live map. Filter by cuisine, Open Now, and walking distance, or spin the wheel to decide where to eat.'
+          }
+        />
+        <meta name="keywords" content="where to eat lunch, restaurants near me, lunch map, restaurant map, find food, nearby eateries, lunch hub" />
         <link rel="canonical" href={`${origin}${pageLocation.pathname}`} />
-        <meta property="og:title" content="Lunch Hub - Live Map & Restaurants Near You" />
-        <meta property="og:description" content="Explore restaurants near you on our live interactive map, browse by cuisine, or spin the wheel to decide lunch faster." />
+        <meta property="og:title" content="Where to Eat Lunch Near You — Live Restaurant Map | Lunch Hub" />
+        <meta property="og:description" content="Explore nearby lunch spots on our interactive live map, filter by cuisine or Open Now, or spin the wheel to decide faster." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${origin}${pageLocation.pathname}`} />
         <meta property="og:image" content={`${origin}/images/lunchhub-og-image.png`} />

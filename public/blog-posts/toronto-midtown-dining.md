@@ -1,9 +1,9 @@
 ---
-title: "Toronto Midtown Dining: Hidden Gems and Local Favorites"
+title: "Best Lunch Spots in Midtown Toronto: Hidden Gems & Top Restaurants"
 date: "March 12, 2026"
-description: "Explore the vibrant dining scene in Toronto's Midtown. From cozy bistros to upscale eateries, discover the best places to eat in Eglinton, Davisville, and Mount Pleasant."
+description: "Looking for the best lunch in Midtown Toronto? Discover top-rated restaurants, cozy bistros, and local favorites around Yonge & Eglinton, Davisville, and Mount Pleasant."
 cover_image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=2074&auto=format&fit=crop"
-keywords: "Toronto Midtown restaurants, Eglinton dining, Davisville food, Mount Pleasant eateries, Yonge and Eglinton food"
+keywords: "best lunch midtown toronto, midtown lunch spots, Toronto Midtown restaurants, Eglinton dining, Davisville food, Mount Pleasant eateries, Yonge and Eglinton food"
 ---
 
 While Downtown Toronto often grabs the headlines, Midtown is home to some of the city's most beloved and sophisticated dining spots. Spanning from Yonge and Eglinton to the charming streets of Davisville and Mount Pleasant, Midtown offers a mix of cozy neighborhood favorites and upscale culinary destinations.
