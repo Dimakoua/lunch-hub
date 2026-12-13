@@ -23,7 +23,7 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-2">
+          <div className="grid gap-8 sm:grid-cols-3 lg:col-span-2">
             <div>
               <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-900 dark:text-white">Product</h2>
               <ul className="mt-4 space-y-3 text-sm">
@@ -33,13 +33,58 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/restaurants" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                    Lunch Picker
+                  </Link>
+                </li>
+                <li>
                   <Link to="/guide" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                     City Guides
                   </Link>
                 </li>
                 <li>
+                  <Link to="/guide/toronto" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                    Toronto Dining Guide
+                  </Link>
+                </li>
+                <li>
                   <Link to="/blog" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                     Blog
+                  </Link>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-900 dark:text-white">Toronto Guides</h2>
+              <ul className="mt-4 space-y-3 text-sm">
+                <li>
+                  <Link to="/blog/best-lunch-toronto" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                    Best Lunch in Toronto
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/blog/toronto-midtown-dining" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                    Midtown Toronto Dining
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/blog/cheap-lunches-financial-district-toronto" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                    Financial District Under $15
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/blog/best-uptown-north-york-restaurants-toronto" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                    Uptown &amp; North York Spots
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/blog/hidden-gems-toronto-restaurants" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                    Hidden Gem Restaurants
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/blog/quick-lunch-downtown-toronto" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                    Quick Downtown Lunches
                   </Link>
                 </li>
               </ul>

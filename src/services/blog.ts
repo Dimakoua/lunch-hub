@@ -1,11 +1,20 @@
 import fm from 'front-matter';
 
+export interface BlogFAQ {
+  question: string;
+  answer: string;
+}
+
 export interface BlogPostAttributes {
   title: string;
   date: string;
   description: string;
   cover_image?: string;
+  image?: string;
+  author?: string;
+  tags?: string[];
   keywords?: string;
+  faqs?: BlogFAQ[];
 }
 
 export interface BlogPost {
@@ -16,7 +25,12 @@ export interface BlogPost {
 
 export function parseBlogPost(slug: string, markdownContent: string): BlogPost {
   const { attributes, body } = fm<BlogPostAttributes>(markdownContent);
-  return { slug, attributes, body };
+  const normalizedAttributes: BlogPostAttributes = {
+    ...attributes,
+    cover_image: attributes.cover_image || attributes.image,
+    keywords: attributes.keywords || (Array.isArray(attributes.tags) ? attributes.tags.join(', ') : undefined),
+  };
+  return { slug, attributes: normalizedAttributes, body };
 }
 
 let cachedAllPostsPromise: Promise<BlogPost[]> | null = null;

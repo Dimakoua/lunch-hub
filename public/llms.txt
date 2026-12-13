@@ -1,20 +1,29 @@
 # Lunch Hub
 
-> Lunch Hub (https://thelunchub.com) is an interactive lunch discovery web app that helps individuals and teams decide where to eat using a live restaurant map, spin wheel, group polls, Tinder-style swipe matching, and curated Toronto food guides.
+> Lunch Hub (https://thelunchub.com) is an interactive lunch discovery web app that helps individuals and teams decide where to eat using a live restaurant map, spin wheel, group polls, Tinder-style swipe matching, and curated Toronto & Canadian food guides.
 
 ## Core Features
 
-- [Interactive Restaurant Map](https://thelunchub.com/restaurants): Filter nearby eateries by cuisine, distance, price, dietary needs, and open-now status.
+- [Interactive Restaurant Map](https://thelunchub.com/): Filter nearby eateries by cuisine, distance, price, dietary needs, and open-now status.
+- [Lunch Picker Landing Page](https://thelunchub.com/restaurants): Enter any address or use GPS to find restaurants and spin the lunch wheel.
 - [Group Lunch Polls & Match](https://thelunchub.com/match): Vote with coworkers or friends to pick a lunch spot fast.
 - [City & Cuisine Guides](https://thelunchub.com/guide): Curated local dining guides by city and cuisine, including [Toronto](https://thelunchub.com/guide/toronto).
 
-## Toronto Food & Lunch Guides (Blog)
+## Toronto & Canada Food Guides (Blog)
 
+- [Best Lunch in Toronto: Neighbourhood-by-Neighbourhood Guide](https://thelunchub.com/blog/best-lunch-toronto): Complete Toronto lunch hub linking all neighbourhoods.
+- [Best Restaurants & Lunch Spots in Midtown Toronto](https://thelunchub.com/blog/toronto-midtown-dining): Yonge & Eglinton, Davisville, Mount Pleasant, and St. Clair restaurants.
 - [Best Quick Lunches in the Financial District for Under $15 in Toronto](https://thelunchub.com/blog/cheap-lunches-financial-district-toronto): PATH and downtown core budget lunch spots.
+- [Quick Lunch in Downtown Toronto: 8 Fast, Filling Spots Under $18](https://thelunchub.com/blog/quick-lunch-downtown-toronto): Union Station, Queen West, Chinatown, and St. Lawrence Market.
+- [Best Uptown & North York Restaurants in Toronto](https://thelunchub.com/blog/best-uptown-north-york-restaurants-toronto): York Mills, Yonge & Lawrence, Sheppard, and Finch lunch & dinner spots.
+- [8 Hidden Gem Restaurants in Toronto](https://thelunchub.com/blog/hidden-gems-toronto-restaurants): Underrated dumplings, momos, udon, and neighbourhood favourites.
 - [Best Lunch Spots on King West Toronto](https://thelunchub.com/blog/best-lunch-spots-king-west-toronto): Fast-casual tacos, client-lunch Italian, and Thai favourites.
 - [Best Bánh Mì & Cheap Sandwiches in Downtown Toronto](https://thelunchub.com/blog/best-banh-mi-sandwiches-toronto): Spadina, Queen West, and Trinity Bellwoods sandwich shops.
-- [The Best Jerk Chicken in Toronto: The Real Jerk & Other Local Legends](https://thelunchub.com/blog/the-real-jerk-toronto): Top Caribbean & jerk chicken spots across Toronto.
-- [Toronto Midtown Dining: Hidden Gems and Local Favorites](https://thelunchub.com/blog/toronto-midtown-dining): Yonge & Eglinton, Davisville, and Mount Pleasant restaurants.
+- [Best Jerk Chicken in Toronto: The Real Jerk & Other Local Legends](https://thelunchub.com/blog/the-real-jerk-toronto): Top Caribbean & jerk chicken spots across Toronto.
+- [Piano Piano Toronto Guide: Midtown, Downtown, Vaughan & Brunch](https://thelunchub.com/blog/piano-piano-toronto-locations-guide): Locations, menu highlights, and weekend brunch.
+- [Top 10 Restaurants in Canada](https://thelunchub.com/blog/top-10-restaurants-canada): Iconic Canadian dining from Toronto and Montreal to Vancouver and Halifax.
+- [Best Casual Dining Restaurant Chains in Canada](https://thelunchub.com/blog/best-casual-dining-chains-canada): Price and value comparison of top Canadian casual chains.
+- [Most Unique Restaurants in the World](https://thelunchub.com/blog/most-unique-restaurants-world): 10 unusual dining experiences globally and in Toronto.
 
 ## Sitemap
 

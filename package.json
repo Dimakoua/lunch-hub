@@ -9,6 +9,7 @@
     "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
     "prebuild": "node scripts/generate-sitemap.js",
     "build": "vite build",
+    "postbuild": "node scripts/prerender-seo.js",
     "deploy": "npm run build && wrangler deploy",
     "lint": "eslint .",
     "preview": "vite preview"

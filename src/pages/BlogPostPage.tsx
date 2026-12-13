@@ -6,7 +6,7 @@ import remarkGfm from 'remark-gfm';
 import { Calendar, Clock, User, Share2, ArrowLeft, ArrowRight, MessageSquare } from 'lucide-react';
 import { loadAllBlogPosts, BlogPost } from '../services/blog';
 import { Breadcrumb } from '../components/Breadcrumb';
-import { generateArticleSchema, renderSchema } from '../utils/schemaMarkup';
+import { generateArticleSchema, generateFAQSchema, renderSchema } from '../utils/schemaMarkup';
 
 const ReadingTime: React.FC<{ text: string }> = ({ text }) => {
   const stats = useMemo(() => {
@@ -146,8 +146,9 @@ const BlogPostPage: React.FC = () => {
   }
 
   const { attributes, body } = post;
-  const postUrl = window.location.href;
   const origin = window.location.origin;
+  const postUrl = `${origin}/blog/${slug}`;
+  const authorName = attributes.author || 'Lunch Hub Team';
   
   const getFullImageUrl = (imagePath?: string) => {
     if (!imagePath) return `${origin}/images/lunchhub-og-image.png`;
@@ -162,13 +163,16 @@ const BlogPostPage: React.FC = () => {
     postUrl,
     new Date(attributes.date).toISOString(),
     coverImageUrl,
-    'Lunch Hub Team'
+    authorName
   );
+  const faqSchema = attributes.faqs && attributes.faqs.length > 0
+    ? generateFAQSchema(attributes.faqs)
+    : null;
 
   return (
     <main className="min-h-screen bg-white dark:bg-dark-background pb-24">
       <Helmet>
-        <title>{`${attributes.title} - Lunch Hub Blog`}</title>
+        <title>{`${attributes.title} | Lunch Hub`}</title>
         <meta name="description" content={attributes.description} />
         {attributes.keywords && <meta name="keywords" content={attributes.keywords} />}
         <link rel="canonical" href={postUrl} />
@@ -178,9 +182,13 @@ const BlogPostPage: React.FC = () => {
         <meta property="og:url" content={postUrl} />
         <meta property="og:image" content={coverImageUrl} />
         <meta property="article:published_time" content={new Date(attributes.date).toISOString()} />
-        <meta property="article:author" content="Lunch Hub Team" />
+        <meta property="article:author" content={authorName} />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={attributes.title} />
+        <meta name="twitter:description" content={attributes.description} />
+        <meta name="twitter:image" content={coverImageUrl} />
         <script type="application/ld+json">{renderSchema(articleSchema)}</script>
+        {faqSchema && <script type="application/ld+json">{renderSchema(faqSchema)}</script>}
       </Helmet>
 
       {/* Article Hero */}
@@ -233,7 +241,7 @@ const BlogPostPage: React.FC = () => {
               <ReadingTime text={body} />
               <div className="flex items-center gap-2">
                 <User className={`w-4 h-4 ${attributes.cover_image ? 'text-purple-500 dark:text-dark-primary' : 'text-white'}`} />
-                Lunch Hub Team
+                {authorName}
               </div>
             </div>
           </div>
@@ -263,6 +271,22 @@ const BlogPostPage: React.FC = () => {
                 {body}
               </ReactMarkdown>
             </div>
+
+            {attributes.faqs && attributes.faqs.length > 0 && (
+              <section className="mt-16 pt-10 border-t border-slate-100 dark:border-dark-border" aria-labelledby="faq-heading">
+                <h2 id="faq-heading" className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-dark-text mb-6">
+                  Frequently Asked Questions
+                </h2>
+                <div className="space-y-4">
+                  {attributes.faqs.map((faq, idx) => (
+                    <div key={idx} className="rounded-2xl bg-slate-50 dark:bg-dark-card border border-slate-200 dark:border-dark-border p-6">
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-dark-text mb-2">{faq.question}</h3>
+                      <p className="text-slate-600 dark:text-dark-text-secondary leading-relaxed">{faq.answer}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Post Footer */}
             <footer className="mt-20 pt-12 border-t border-slate-100 dark:border-dark-border">

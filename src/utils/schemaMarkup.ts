@@ -70,12 +70,18 @@ export function generateLocalBusinessSchema(baseUrl: string): LocalBusinessSchem
     '@type': 'SoftwareApplication',
     name: 'Lunch Hub',
     description:
-      'Lunch Hub is a restaurant discovery web app with map search, random picker, and spin wheel tools for finding places to eat.',
+      'Lunch Hub is a free restaurant discovery web app with a live map, random picker, spin wheel, and group polls for deciding where to eat lunch.',
     url: baseUrl,
     logo: `${baseUrl}/icon/android-icon-192x192.png`,
     sameAs: [baseUrl],
-    applicationCategory: 'FoodService',
+    applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Web',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'CAD',
+      availability: 'https://schema.org/InStock',
+    },
   };
 }
 

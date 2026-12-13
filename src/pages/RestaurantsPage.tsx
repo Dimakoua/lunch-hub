@@ -716,25 +716,25 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-dark-background pb-24 lg:pb-0">
       <Helmet>
-        <title>Where to Eat Lunch Near You — Live Restaurant Map | Lunch Hub</title>
+        <title>Where to Eat Lunch Near You? Live Map &amp; Picker | Lunch Hub</title>
         <meta
           name="description"
           content={
             restaurants.length > 0
-              ? `Found ${restaurants.length} lunch spots near you. Explore on our interactive live map, filter by cuisine or Open Now, or spin the wheel!`
-              : 'Explore nearby lunch spots on our interactive live map. Filter by cuisine, Open Now, and walking distance, or spin the wheel to decide where to eat.'
+              ? `Found ${restaurants.length} open lunch spots near you. Filter by cuisine or walking distance, vote in a group poll, or spin the wheel to pick in seconds.`
+              : 'Not sure where to go for lunch? See nearby restaurants on a live map, filter by cuisine & Open Now, or spin the wheel to decide in 10 seconds. Free, no sign-up.'
           }
         />
-        <meta name="keywords" content="where to eat lunch, restaurants near me, lunch map, restaurant map, find food, nearby eateries, lunch hub" />
+        <meta name="keywords" content="where to eat lunch, where to go for lunch, restaurants near me, lunch map, restaurant map, find food, nearby eateries, lunch hub" />
         <link rel="canonical" href={`${origin}${pageLocation.pathname}`} />
-        <meta property="og:title" content="Where to Eat Lunch Near You — Live Restaurant Map | Lunch Hub" />
-        <meta property="og:description" content="Explore nearby lunch spots on our interactive live map, filter by cuisine or Open Now, or spin the wheel to decide faster." />
+        <meta property="og:title" content="Where to Eat Lunch Near You? Live Map & Picker | Lunch Hub" />
+        <meta property="og:description" content="Not sure where to go for lunch? See nearby restaurants on a live map, filter by cuisine & Open Now, or spin the wheel to decide in 10 seconds." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${origin}${pageLocation.pathname}`} />
         <meta property="og:image" content={`${origin}/images/lunchhub-og-image.png`} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Lunch Hub - Live Map & Restaurants Near You" />
-        <meta name="twitter:description" content="Explore restaurants near you on our live interactive map, browse by cuisine, or spin the wheel to decide lunch faster." />
+        <meta name="twitter:title" content="Where to Eat Lunch Near You? Live Map & Picker | Lunch Hub" />
+        <meta name="twitter:description" content="See nearby restaurants on a live map, filter by cuisine & Open Now, or spin the wheel to decide lunch faster." />
         <meta name="twitter:image" content={`${origin}/images/lunchhub-og-image.png`} />
         <script type="application/ld+json">
           {renderSchema(localBusinessSchema)}

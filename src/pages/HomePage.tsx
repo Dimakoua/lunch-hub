@@ -68,12 +68,12 @@ const HomePage: React.FC<HomePageProps> = ({
   return (
     <main className="min-h-screen relative overflow-hidden bg-slate-50 dark:bg-dark-background">
       <Helmet>
-        <title>Where to Go for Lunch? | Lunch Hub — Map, Spin Wheel &amp; Group Polls</title>
-        <meta name="description" content="Not sure where to eat lunch? Find nearby restaurants on our live map, spin the lunch wheel, vote in group polls, or browse curated Toronto lunch deals." />
+        <title>Where to Go for Lunch? Pick a Spot in Seconds | Lunch Hub</title>
+        <meta name="description" content="Stop debating where to eat lunch. Enter any address to explore nearby restaurants, filter by Open Now or price, vote in group polls, or spin the lunch wheel." />
         <meta name="keywords" content="where to go for lunch, where to eat lunch, lunch picker, find restaurants near me, random restaurant generator, lunch hub, restaurant map" />
         <link rel="canonical" href={`${origin}${pageLocation.pathname === '/' ? '/' : pageLocation.pathname}`} />
-        <meta property="og:title" content="Where to Go for Lunch? | Lunch Hub — Map, Spin Wheel & Group Polls" />
-        <meta property="og:description" content="Not sure where to eat lunch? Find nearby restaurants on our live map, spin the lunch wheel, or vote in group polls." />
+        <meta property="og:title" content="Where to Go for Lunch? Pick a Spot in Seconds | Lunch Hub" />
+        <meta property="og:description" content="Stop debating where to eat lunch. Enter any address to explore nearby restaurants, filter by Open Now, vote in group polls, or spin the lunch wheel." />
         <meta property="og:url" content={`${origin}${pageLocation.pathname === '/' ? '/' : pageLocation.pathname}`} />
         <script type="application/ld+json">
           {renderSchema(localBusinessSchema)}
