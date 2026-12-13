@@ -54,7 +54,7 @@ export const SEOContent: React.FC = () => {
             </div>
           </li>
           <li className="text-gray-600 dark:text-dark-text-secondary">
-            <strong>Browse Your Results:</strong> Explore the suggestions in the list view, or switch to the Map tab to see exactly where each restaurant is located. Use the "Open Now" toggle to filter out places that are currently closed.
+            <strong>Browse Your Results:</strong> Explore the suggestions in the list view, or switch to the Map tab to see exactly where each restaurant is located. Use the filters menu to narrow down options by cuisine or preferences.
           </li>
           <li className="text-gray-600 dark:text-dark-text-secondary">
             <strong>Let the Wheel Decide:</strong> Feeling indecisive? Head over to the "Wheel" or "Random" tabs. Click the "Spin" button or "Pick a Restaurant" to start the interactive selection process.
@@ -93,9 +93,6 @@ export const SEOContent: React.FC = () => {
         </h2>
         <p className="text-gray-600 dark:text-dark-text-secondary mb-4">
           One of the unique features of Lunch Hub is its integration with live routing data. When you select a target restaurant, the tool doesn't just show you a dot on the map; it calculates the optimal walking path and gives you real-time distance and duration estimates. This helps you manage your lunch break effectively, ensuring you have enough time to get there, eat, and get back.
-        </p>
-        <p className="text-gray-600 dark:text-dark-text-secondary">
-          Additionally, our "Open Now" filter is highly accurate, checking the current day and time against the restaurant's specific opening hours. No more arriving at a "Closed" sign!
         </p>
       </section>
 

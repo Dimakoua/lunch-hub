@@ -4,11 +4,10 @@ import { searchLocationSuggestions } from '../services/geocoding';
 import { getRadiusOptionsInMeters } from '../utils/distanceFormatter';
 
 interface SearchBarProps {
-  onSearch: (query: string, radius: number, openNow: boolean) => void;
-  onCurrentLocation: (radius: number, openNow: boolean) => void;
+  onSearch: (query: string, radius: number) => void;
+  onCurrentLocation: (radius: number) => void;
   loading: boolean;
   initialRadius?: number;
-  initialOpenNow?: boolean;
   compact?: boolean;
   placeholder?: string;
   className?: string;
@@ -30,7 +29,6 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   onCurrentLocation,
   loading,
   initialRadius = 1000,
-  initialOpenNow = false,
   compact = false,
   placeholder = 'Search address or neighborhood...',
   className = '',
@@ -45,17 +43,12 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [radius, setRadius] = useState(initialRadius);
-  const [openNow, setOpenNow] = useState(initialOpenNow);
   const inputRef = useRef<HTMLInputElement>(null);
   const suggestionsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setRadius(initialRadius);
   }, [initialRadius]);
-
-  useEffect(() => {
-    setOpenNow(initialOpenNow);
-  }, [initialOpenNow]);
 
   // Debounced search for suggestions
   useEffect(() => {
@@ -110,14 +103,14 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     setQuery(suggestion.display_name);
     setShowSuggestions(false);
     setSelectedIndex(-1);
-    onSearch(suggestion.display_name, radius, openNow);
+    onSearch(suggestion.display_name, radius);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (query.trim()) {
       setShowSuggestions(false);
-      onSearch(query.trim(), radius, openNow);
+      onSearch(query.trim(), radius);
     }
   };
 
@@ -201,7 +194,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 
             <button
               type="button"
-              onClick={() => onCurrentLocation(radius, openNow)}
+              onClick={() => onCurrentLocation(radius)}
               disabled={loading}
               className="p-1.5 sm:p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 group"
               title="Use current location"
@@ -228,7 +221,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       {/* Filters Panel (for standalone mode like HomePage) */}
       {!hideInternalFilters && showFilters && (
         <div className={`mt-2 p-3 sm:p-4 bg-white dark:bg-dark-card rounded-2xl shadow-xl border border-gray-200 dark:border-dark-border animate-slide-up ${compact ? 'text-xs' : ''}`}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+          <div className="grid grid-cols-1 gap-3 items-center">
             <div className="flex flex-col gap-1.5">
               <label className="text-xs font-semibold text-gray-700 dark:text-dark-text flex items-center gap-1">
                 Search radius
@@ -242,33 +235,6 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                   <option key={option.value} value={option.value}>{option.label}</option>
                 ))}
               </select>
-            </div>
-            
-            <div className="flex items-center justify-between sm:justify-end">
-              <label htmlFor="home-open-now" className="flex items-center cursor-pointer group">
-                <span className="text-xs font-semibold text-gray-700 dark:text-dark-text mr-2">
-                  Open now only
-                </span>
-                <div className="relative">
-                  <input
-                    type="checkbox"
-                    id="home-open-now"
-                    className="sr-only"
-                    checked={openNow}
-                    onChange={(e) => setOpenNow(e.target.checked)}
-                  />
-                  <div
-                    className={`block w-8 h-5 rounded-full transition ${
-                      openNow ? 'bg-blue-600 dark:bg-dark-primary' : 'bg-gray-300 dark:bg-gray-600'
-                    }`}
-                  ></div>
-                  <div
-                    className={`dot absolute left-0.5 top-0.5 bg-white w-4 h-4 rounded-full transition ${
-                      openNow ? 'translate-x-3' : ''
-                    }`}
-                  ></div>
-                </div>
-              </label>
             </div>
           </div>
         </div>

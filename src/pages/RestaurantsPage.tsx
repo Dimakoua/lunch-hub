@@ -67,8 +67,6 @@ interface RestaurantsPageProps {
   onAddFilterRule: (field: FilterField, value: string) => void;
   onRemoveFilterRule: (ruleId: string) => void;
   onClearFilterRules: () => void;
-  filterByOpenNow: boolean;
-  setFilterByOpenNow: (value: boolean) => void;
   onOpenTour: () => void;
   tourOpen: boolean;
   onTourClose: () => void;
@@ -76,8 +74,8 @@ interface RestaurantsPageProps {
   useImperial: boolean;
   onToggleUnits: (imperial: boolean) => void;
   onRetry: () => void;
-  onSearch?: (query: string, radius: number, openNow: boolean) => void;
-  onCurrentLocation?: (radius: number, openNow: boolean) => void;
+  onSearch?: (query: string, radius: number) => void;
+  onCurrentLocation?: (radius?: number) => void;
 }
 
 // ── Inline helpers ──────────────────────────────────────────────────────────
@@ -173,8 +171,6 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
   onTourStepChange,
   useImperial,
   onToggleUnits,
-  filterByOpenNow,
-  setFilterByOpenNow,
   onRetry,
   onSearch,
   onCurrentLocation,
@@ -534,35 +530,6 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
         </div>
       </div>
 
-          <div className="p-3 bg-gray-50 dark:bg-dark-background rounded-lg border border-gray-200 dark:border-dark-border">
-            <div data-tour-target="open-now-toggle" className="flex items-center justify-between">
-              <label htmlFor="open-now-filter" className="flex items-center cursor-pointer">
-                <span className="text-sm font-medium text-gray-700 dark:text-dark-text mr-3">
-                  Open now only
-            </span>
-            <div className="relative">
-              <input
-                type="checkbox"
-                id="open-now-filter"
-                className="sr-only"
-                checked={filterByOpenNow}
-                onChange={(e) => setFilterByOpenNow(e.target.checked)}
-              />
-              <div
-                className={`block w-9 h-5 rounded-full transition ${
-                  filterByOpenNow ? 'bg-blue-500 dark:bg-dark-primary' : 'bg-gray-300 dark:bg-gray-600'
-                }`}
-              ></div>
-              <div
-                className={`dot absolute left-1 top-1 bg-white w-3 h-3 rounded-full transition ${
-                  filterByOpenNow ? 'translate-x-4' : ''
-                }`}
-              ></div>
-            </div>
-          </label>
-        </div>
-      </div>
-
       {hiddenRestaurants.length > 0 && (
         <div className="p-3 bg-gray-50 dark:bg-dark-background rounded-xl border border-gray-200 dark:border-dark-border">
           <div className="flex flex-col gap-2">
@@ -708,8 +675,8 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
       answer: 'The Spin Wheel picks a restaurant randomly from your active map results, making quick lunch decisions fun.',
     },
     {
-      question: 'Can I filter by open restaurants?',
-      answer: 'Yes, toggle Open Now or use the filters menu to filter by cuisine and opening hours in real-time.',
+      question: 'Can I filter by cuisine or preferences?',
+      answer: 'Yes, use the filters menu to filter by cuisine, walking distance, and custom rules in real-time.',
     },
   ]);
 
@@ -721,20 +688,20 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
           name="description"
           content={
             restaurants.length > 0
-              ? `Found ${restaurants.length} open lunch spots near you. Filter by cuisine or walking distance, vote in a group poll, or spin the wheel to pick in seconds.`
-              : 'Not sure where to go for lunch? See nearby restaurants on a live map, filter by cuisine & Open Now, or spin the wheel to decide in 10 seconds. Free, no sign-up.'
+              ? `Found ${restaurants.length} lunch spots near you. Filter by cuisine or walking distance, vote in a group poll, or spin the wheel to pick in seconds.`
+              : 'Not sure where to go for lunch? See nearby restaurants on a live map, filter by cuisine & walking distance, or spin the wheel to decide in 10 seconds. Free, no sign-up.'
           }
         />
         <meta name="keywords" content="where to eat lunch, where to go for lunch, restaurants near me, lunch map, restaurant map, find food, nearby eateries, lunch hub" />
         <link rel="canonical" href={`${origin}${pageLocation.pathname}`} />
         <meta property="og:title" content="Where to Eat Lunch Near You? Live Map & Picker | Lunch Hub" />
-        <meta property="og:description" content="Not sure where to go for lunch? See nearby restaurants on a live map, filter by cuisine & Open Now, or spin the wheel to decide in 10 seconds." />
+        <meta property="og:description" content="Not sure where to go for lunch? See nearby restaurants on a live map, filter by cuisine & walking distance, or spin the wheel to decide in 10 seconds." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${origin}${pageLocation.pathname}`} />
         <meta property="og:image" content={`${origin}/images/lunchhub-og-image.png`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Where to Eat Lunch Near You? Live Map & Picker | Lunch Hub" />
-        <meta name="twitter:description" content="See nearby restaurants on a live map, filter by cuisine & Open Now, or spin the wheel to decide lunch faster." />
+        <meta name="twitter:description" content="See nearby restaurants on a live map, filter by cuisine & walking distance, or spin the wheel to decide lunch faster." />
         <meta name="twitter:image" content={`${origin}/images/lunchhub-og-image.png`} />
         <script type="application/ld+json">
           {renderSchema(localBusinessSchema)}
@@ -810,7 +777,6 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
                         onCurrentLocation={onCurrentLocation}
                         loading={loading || locationUpdating}
                         initialRadius={radius}
-                        initialOpenNow={filterByOpenNow}
                         compact={true}
                         placeholder="Search address or area..."
                         className="w-full"

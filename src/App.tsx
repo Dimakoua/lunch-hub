@@ -24,7 +24,6 @@ import {
 } from './services/analytics';
 import { Restaurant, Location } from './types/restaurant';
 import { FilterRule, FilterField } from './types/filter';
-import { isRestaurantOpen } from './utils/openingHours'; // NEW IMPORT
 import { setImperialUnitsOverride, shouldUseImperialUnits } from './utils/distanceFormatter';
 
 type ViewMode = 'map' | 'list' | 'wheel' | 'random' | 'history' | 'poll';
@@ -110,7 +109,6 @@ function App() {
     return val;
   });
   const [showSettings, setShowSettings] = useState(false);
-  const [filterByOpenNow, setFilterByOpenNow] = useState(false); // NEW STATE
   const [locationUpdating, setLocationUpdating] = useState(false);
   const [theme, setTheme] = useState<Theme>(() => {
     const savedTheme = localStorage.getItem('theme') as Theme;
@@ -310,7 +308,7 @@ function App() {
     return source.toLowerCase().includes(value);
   }, []);
 
-  const applyAvailabilityFilters = useCallback((restaurantList: Restaurant[], openNow?: boolean) => {
+  const applyAvailabilityFilters = useCallback((restaurantList: Restaurant[]) => {
     let filtered = restaurantList.filter(
       (restaurantItem) => !visitedRestaurants.some((visited) => visited.id === restaurantItem.id)
     );
@@ -325,15 +323,10 @@ function App() {
       );
     }
 
-    const checkOpenNow = openNow !== undefined ? openNow : filterByOpenNow;
-    if (checkOpenNow) {
-      filtered = filtered.filter((restaurant) => isRestaurantOpen(restaurant));
-    }
-
     return filtered;
-  }, [visitedRestaurants, hiddenRestaurants, filterRules, shouldExcludeByFilter, filterByOpenNow]);
+  }, [visitedRestaurants, hiddenRestaurants, filterRules, shouldExcludeByFilter]);
 
-  const searchRestaurants = useCallback(async (lat: number, lon: number, searchRadius?: number, openNow?: boolean, forceRefresh: boolean = false, includeCuisine?: string) => {
+  const searchRestaurants = useCallback(async (lat: number, lon: number, searchRadius?: number, forceRefresh: boolean = false, includeCuisine?: string) => {
     try {
       const currentRadius = searchRadius !== undefined ? searchRadius : radius;
       const foundRestaurants = await fetchRestaurants(lat, lon, currentRadius, forceRefresh);
@@ -355,7 +348,7 @@ function App() {
         }
         return 0;
       }
-      const availableAfterFilters = applyAvailabilityFilters(restaurantsToFilter, openNow);
+      const availableAfterFilters = applyAvailabilityFilters(restaurantsToFilter);
       if (availableAfterFilters.length === 0) {
         if (filterRules.length > 0) {
           setError(FILTER_EMPTY_MESSAGE);
@@ -463,7 +456,6 @@ function App() {
             result.lat,
             result.lon,
             undefined,
-            undefined,
             false,
             cuisineParam ? cuisineParam.trim() : undefined
           );
@@ -494,11 +486,10 @@ function App() {
     }
   }, [pageLocation.search, restaurants]);
 
-  const handleSearch = async (query: string, searchRadius?: number, openNow?: boolean) => {
+  const handleSearch = async (query: string, searchRadius?: number) => {
     setLoading(true);
     setError(null);
     if (searchRadius !== undefined) setRadius(searchRadius);
-    if (openNow !== undefined) setFilterByOpenNow(openNow);
     
     try {
       const result = await geocodeAddress(query);
@@ -508,8 +499,7 @@ function App() {
         const availableCount = await searchRestaurants(
           result.lat, 
           result.lon, 
-          searchRadius !== undefined ? searchRadius : radius,
-          openNow !== undefined ? openNow : filterByOpenNow
+          searchRadius !== undefined ? searchRadius : radius
         );
         trackRestaurantSearch(query, availableCount);
         if (pageLocation.pathname !== '/') {
@@ -525,11 +515,10 @@ function App() {
     }
   };
 
-  const handleCurrentLocation = async (searchRadius?: number, openNow?: boolean) => {
+  const handleCurrentLocation = async (searchRadius?: number) => {
     setLoading(true);
     setError(null);
     if (searchRadius !== undefined) setRadius(searchRadius);
-    if (openNow !== undefined) setFilterByOpenNow(openNow);
 
     try {
       const position = await getCurrentLocation();
@@ -543,8 +532,7 @@ function App() {
       const availableCount = await searchRestaurants(
         position.lat,
         position.lon,
-        searchRadius !== undefined ? searchRadius : radius,
-        openNow !== undefined ? openNow : filterByOpenNow
+        searchRadius !== undefined ? searchRadius : radius
       );
       trackLocationPermission(true);
       trackRestaurantSearch('current_location', availableCount);
@@ -573,7 +561,6 @@ function App() {
       const availableCount = await searchRestaurants(
         lat,
         lon,
-        undefined,
         undefined,
         false,
         cuisineParam ? cuisineParam.trim() : undefined
@@ -735,7 +722,7 @@ function App() {
   const handleRetry = async () => {
     if (location) {
       setLoading(true);
-      await searchRestaurants(location.lat, location.lon, undefined, undefined, true);
+      await searchRestaurants(location.lat, location.lon, undefined, true);
       setLoading(false);
     }
   };
@@ -790,8 +777,6 @@ function App() {
                   onClearFilterRules={clearFilterRules}
                   onCenterDrag={handleLocationDrag}
                   locationUpdating={locationUpdating}
-                  filterByOpenNow={filterByOpenNow}
-                  setFilterByOpenNow={setFilterByOpenNow}
                   onOpenTour={openTour}
                   tourOpen={showTour}
                   onTourClose={handleTourClose}

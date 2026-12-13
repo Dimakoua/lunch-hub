@@ -12,8 +12,8 @@ import {
 } from '../utils/schemaMarkup';
 
 interface HomePageProps {
-  onSearch: (query: string, radius: number, openNow: boolean) => void;
-  onCurrentLocation: (radius: number, openNow: boolean) => void;
+  onSearch: (query: string, radius: number) => void;
+  onCurrentLocation: (radius: number) => void;
   loading: boolean;
   error: string | null;
   theme: 'light' | 'dark';
@@ -35,7 +35,7 @@ const HomePage: React.FC<HomePageProps> = ({
   const faqSchema = generateFAQSchema([
     {
       question: 'Where should I go for lunch today?',
-      answer: 'Enter your address or tap Use Current Location on Lunch Hub to see nearby restaurants on a live map, filter by Open Now or cuisine, or spin the lunch wheel to pick a spot in seconds.',
+      answer: 'Enter your address or tap Use Current Location on Lunch Hub to see nearby restaurants on a live map, filter by cuisine or walking distance, or spin the lunch wheel to pick a spot in seconds.',
     },
     {
       question: 'How do I search for restaurants?',
@@ -69,11 +69,11 @@ const HomePage: React.FC<HomePageProps> = ({
     <main className="min-h-screen relative overflow-hidden bg-slate-50 dark:bg-dark-background">
       <Helmet>
         <title>Where to Go for Lunch? Pick a Spot in Seconds | Lunch Hub</title>
-        <meta name="description" content="Stop debating where to eat lunch. Enter any address to explore nearby restaurants, filter by Open Now or price, vote in group polls, or spin the lunch wheel." />
+        <meta name="description" content="Stop debating where to eat lunch. Enter any address to explore nearby restaurants, filter by cuisine or walking distance, vote in group polls, or spin the lunch wheel." />
         <meta name="keywords" content="where to go for lunch, where to eat lunch, lunch picker, find restaurants near me, random restaurant generator, lunch hub, restaurant map" />
         <link rel="canonical" href={`${origin}${pageLocation.pathname === '/' ? '/' : pageLocation.pathname}`} />
         <meta property="og:title" content="Where to Go for Lunch? Pick a Spot in Seconds | Lunch Hub" />
-        <meta property="og:description" content="Stop debating where to eat lunch. Enter any address to explore nearby restaurants, filter by Open Now, vote in group polls, or spin the lunch wheel." />
+        <meta property="og:description" content="Stop debating where to eat lunch. Enter any address to explore nearby restaurants, filter by cuisine or walking distance, vote in group polls, or spin the lunch wheel." />
         <meta property="og:url" content={`${origin}${pageLocation.pathname === '/' ? '/' : pageLocation.pathname}`} />
         <script type="application/ld+json">
           {renderSchema(localBusinessSchema)}
