@@ -569,12 +569,12 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
     </div>
   );
 
-  const tabBase = 'px-2 sm:px-3 py-1.5 sm:py-2 rounded-full font-medium transition-all duration-200 flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-sm min-w-0';
-  const tabInactive = 'bg-white dark:bg-dark-card text-gray-600 dark:text-dark-text-secondary hover:bg-gray-50 dark:hover:bg-gray-700 border border-gray-200 dark:border-dark-border';
+  const tabBase = 'px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full font-medium transition-all duration-200 flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-sm min-w-0 whitespace-nowrap select-none';
+  const tabInactive = 'text-gray-600 dark:text-dark-text-secondary hover:bg-gray-100/80 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white';
 
   const viewModeTabs = (
-    <div className="fixed left-3 right-3 bottom-20 z-[9999] flex justify-center lg:left-1/2 lg:right-auto lg:-translate-x-1/2 lg:transform lg:bottom-8">
-      <div role="tablist" aria-label="View modes" data-tour-target="view-mode-tabs" className="max-w-[calc(100vw-1.5rem)] lg:w-auto lg:max-w-xl flex items-center justify-center gap-0.5 bg-white/95 dark:bg-dark-card/95 backdrop-blur-md rounded-full shadow-xl px-1.5 py-1 border border-gray-200/70 dark:border-dark-border/70 overflow-hidden">
+    <div className="fixed left-3 right-3 bottom-20 z-[9999] flex justify-center lg:left-1/2 lg:right-auto lg:-translate-x-1/2 lg:transform lg:bottom-8 pointer-events-none">
+      <div role="tablist" aria-label="View modes" data-tour-target="view-mode-tabs" className="pointer-events-auto max-w-[calc(100vw-1.5rem)] lg:w-auto flex items-center justify-center gap-0.5 sm:gap-1 bg-white/90 dark:bg-dark-card/90 backdrop-blur-md rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] p-1.5 border border-gray-200/80 dark:border-dark-border/80">
       <button
         onClick={() => setViewMode('map')}
         aria-label="Map view"
@@ -651,18 +651,20 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
         className={`${tabBase} relative ${
           viewMode === 'poll'
             ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md'
-            : 'text-blue-600 dark:text-blue-400 bg-blue-50/80 dark:bg-blue-950/40 hover:bg-blue-100 font-bold'
+            : 'text-blue-600 dark:text-blue-400 bg-blue-50/70 dark:bg-blue-950/30 hover:bg-blue-100/80 dark:hover:bg-blue-900/40 font-semibold'
         }`}
       >
         <span className="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1.5">
           <Share2 className="w-4 h-4" />
           <span>Poll</span>
         </span>
-        <span className="absolute -top-1.5 -right-1.5 px-1.5 py-0.2 bg-gradient-to-r from-amber-500 to-rose-500 text-white text-[8px] font-black rounded-full uppercase tracking-wider shadow-sm animate-pulse">
+        <span className="absolute -top-2 -right-1 px-1.5 py-0.5 leading-none bg-gradient-to-r from-amber-500 to-rose-500 text-white text-[8px] font-black rounded-full uppercase tracking-wider shadow-sm ring-2 ring-white dark:ring-dark-card">
           HOT
         </span>
       </button>
-    </div>  </div>  );
+      </div>
+    </div>
+  );
 
   const localBusinessSchema = generateLocalBusinessSchema(origin);
   const faqSchema = generateFAQSchema([
