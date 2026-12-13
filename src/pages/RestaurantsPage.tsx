@@ -831,43 +831,51 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
                   )}
 
                   {/* Quick Lunch Filter Pills */}
-                  <div className="px-2 py-1 flex items-center gap-1 overflow-x-auto border-b border-gray-100 dark:border-gray-700/50 bg-gray-50/30 dark:bg-gray-800/20 text-[10px]">
+                  <div className="px-2.5 py-1.5 flex items-center gap-1.5 overflow-x-auto border-b border-gray-100 dark:border-gray-700/50 bg-gray-50/40 dark:bg-gray-800/20 text-[11px]">
                     <button
+                      type="button"
+                      aria-pressed={quickUnder7Min}
                       onClick={() => setQuickUnder7Min(!quickUnder7Min)}
-                      className={`px-2 py-0.5 rounded-full font-bold transition-all whitespace-nowrap border ${
+                      className={`px-2.5 py-1 rounded-full font-semibold transition-all whitespace-nowrap border ${
                         quickUnder7Min
                           ? 'bg-amber-500 text-white border-amber-600 shadow-sm'
-                          : 'bg-white dark:bg-dark-card text-gray-700 dark:text-dark-text border-gray-200 dark:border-dark-border hover:bg-gray-100'
+                          : 'bg-white dark:bg-dark-card text-gray-700 dark:text-dark-text border-gray-200 dark:border-dark-border hover:bg-gray-100 dark:hover:bg-gray-800'
                       }`}
                     >
                       ⚡ &lt; 7 Min
                     </button>
                     <button
+                      type="button"
+                      aria-pressed={quickUnder15Deals}
                       onClick={() => setQuickUnder15Deals(!quickUnder15Deals)}
-                      className={`px-2 py-0.5 rounded-full font-bold transition-all whitespace-nowrap border ${
+                      className={`px-2.5 py-1 rounded-full font-semibold transition-all whitespace-nowrap border ${
                         quickUnder15Deals
-                          ? 'bg-orange-600 text-white border-orange-700 shadow-sm'
-                          : 'bg-white dark:bg-dark-card text-gray-700 dark:text-dark-text border-gray-200 dark:border-dark-border hover:bg-gray-100'
+                          ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white border-orange-600 shadow-sm'
+                          : 'bg-white dark:bg-dark-card text-gray-700 dark:text-dark-text border-gray-200 dark:border-dark-border hover:bg-gray-100 dark:hover:bg-gray-800'
                       }`}
                     >
                       🔥 Deals
                     </button>
                     <button
+                      type="button"
+                      aria-pressed={quickFastTakeout}
                       onClick={() => setQuickFastTakeout(!quickFastTakeout)}
-                      className={`px-2 py-0.5 rounded-full font-bold transition-all whitespace-nowrap border ${
+                      className={`px-2.5 py-1 rounded-full font-semibold transition-all whitespace-nowrap border ${
                         quickFastTakeout
                           ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                          : 'bg-white dark:bg-dark-card text-gray-700 dark:text-dark-text border-gray-200 dark:border-dark-border hover:bg-gray-100'
+                          : 'bg-white dark:bg-dark-card text-gray-700 dark:text-dark-text border-gray-200 dark:border-dark-border hover:bg-gray-100 dark:hover:bg-gray-800'
                       }`}
                     >
                       🥡 Takeout
                     </button>
                     <button
+                      type="button"
+                      aria-pressed={quickExcludeRecent}
                       onClick={() => setQuickExcludeRecent(!quickExcludeRecent)}
-                      className={`px-2 py-0.5 rounded-full font-bold transition-all whitespace-nowrap border ${
+                      className={`px-2.5 py-1 rounded-full font-semibold transition-all whitespace-nowrap border ${
                         quickExcludeRecent
                           ? 'bg-purple-600 text-white border-purple-700 shadow-sm'
-                          : 'bg-white dark:bg-dark-card text-gray-700 dark:text-dark-text border-gray-200 dark:border-dark-border hover:bg-gray-100'
+                          : 'bg-white dark:bg-dark-card text-gray-700 dark:text-dark-text border-gray-200 dark:border-dark-border hover:bg-gray-100 dark:hover:bg-gray-800'
                       }`}
                     >
                       🎲 Exclude Recent

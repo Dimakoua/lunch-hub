@@ -124,11 +124,17 @@ export const RestaurantsTable: React.FC<RestaurantsTableProps> = ({
                       {restaurant.name}
                     </h3>
                     {restaurant.deal && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-sm">
                         🔥 {restaurant.deal.price}
                       </span>
                     )}
                   </div>
+                  {restaurant.deal && (
+                    <p className="text-xs font-medium text-amber-800 dark:text-amber-300 mt-1">
+                      {restaurant.deal.dealTitle}
+                      {restaurant.deal.validDays ? ` · ${restaurant.deal.validDays}` : ''}
+                    </p>
+                  )}
                   <p className="text-xs text-gray-500 dark:text-dark-text-secondary truncate mt-0.5 capitalize">
                     {typeLabel}
                     {restaurant.address ? ` · ${restaurant.address}` : ''}
@@ -239,11 +245,23 @@ export const RestaurantsTable: React.FC<RestaurantsTableProps> = ({
                       ({formatWalkingTime(distance)})
                     </span>
                   </td>
-                  <td className="px-4 py-3 whitespace-nowrap">
+                  <td className="px-4 py-3 max-w-[260px]">
                     {restaurant.deal ? (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
-                        🔥 {restaurant.deal.price}
-                      </span>
+                      <div className="flex flex-col gap-0.5">
+                        <div className="flex items-center gap-1.5">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-sm whitespace-nowrap">
+                            🔥 {restaurant.deal.price}
+                          </span>
+                          <span className="text-xs font-semibold text-gray-800 dark:text-dark-text truncate" title={restaurant.deal.dealTitle}>
+                            {restaurant.deal.dealTitle}
+                          </span>
+                        </div>
+                        {restaurant.deal.validDays && (
+                          <span className="text-[11px] text-amber-700 dark:text-amber-300/80 truncate">
+                            {restaurant.deal.validDays}
+                          </span>
+                        )}
+                      </div>
                     ) : (
                       <span className="text-gray-400">—</span>
                     )}

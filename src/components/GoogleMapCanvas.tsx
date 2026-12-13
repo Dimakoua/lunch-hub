@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { APIProvider, Map, AdvancedMarker, Pin, useMap } from '@vis.gl/react-google-maps';
-import { X, Star, MapPin, Phone, Globe, Clock, Navigation, Share2, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, Star, MapPin, Phone, Globe, Clock, Navigation, Share2, CheckCircle2, ChevronLeft, ChevronRight, Flame } from 'lucide-react';
 import { Restaurant } from '../types/restaurant';
 import { formatDistance } from '../utils/distanceFormatter';
 import {
@@ -470,9 +470,17 @@ export const GoogleMapCanvas: React.FC<GoogleMapCanvasProps> = ({
 
         <div className="p-4 space-y-3 flex-1">
           <div>
-            <h2 className="text-lg font-bold text-gray-900 dark:text-white leading-snug">
-              {details?.name || restaurant.name}
-            </h2>
+            <div className="flex items-start justify-between gap-2">
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white leading-snug">
+                {details?.name || restaurant.name}
+              </h2>
+              {restaurant.deal && (
+                <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-sm">
+                  <Flame className="w-3 h-3 fill-white" aria-hidden="true" />
+                  <span>{restaurant.deal.price} Deal</span>
+                </span>
+              )}
+            </div>
             <div className="flex flex-wrap items-center gap-1.5 mt-1 text-xs text-gray-600 dark:text-gray-400">
               {details?.rating && (
                 <span className="inline-flex items-center gap-1 font-semibold text-gray-900 dark:text-white">
@@ -507,7 +515,35 @@ export const GoogleMapCanvas: React.FC<GoogleMapCanvasProps> = ({
             </div>
           </div>
 
-          <div className="flex border-b border-gray-200 dark:border-gray-800 text-xs font-medium overflow-x-auto">
+          {restaurant.deal && (
+            <div className="rounded-xl bg-gradient-to-br from-amber-50 via-orange-50/70 to-amber-50 dark:from-amber-950/50 dark:via-orange-950/30 dark:to-amber-950/40 border border-amber-200/90 dark:border-amber-800/60 p-3 space-y-1.5 shadow-sm">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-orange-700 dark:text-amber-300">
+                  <Flame className="w-3.5 h-3.5 text-orange-600 dark:text-amber-400" aria-hidden="true" />
+                  Why it&apos;s a deal
+                </span>
+                <span className="px-2 py-0.5 rounded-md bg-orange-600 text-white text-xs font-extrabold tabular-nums shadow-sm">
+                  {restaurant.deal.price}
+                </span>
+              </div>
+              <p className="text-sm font-semibold text-gray-900 dark:text-white leading-snug">
+                {restaurant.deal.dealTitle}
+              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-amber-900/80 dark:text-amber-200/80 pt-0.5">
+                <span className="inline-flex items-center gap-1 font-medium">
+                  <Clock className="w-3 h-3 shrink-0 text-orange-600 dark:text-amber-400" aria-hidden="true" />
+                  {restaurant.deal.validDays || 'Lunch hours'}
+                </span>
+                {restaurant.deal.verifiedDate && (
+                  <span className="text-[10px] text-amber-800/70 dark:text-amber-300/70">
+                    Verified {restaurant.deal.verifiedDate}
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+
+          <div role="tablist" aria-label="Place details sections" className="flex border-b border-gray-200 dark:border-gray-800 text-xs font-medium overflow-x-auto">
             {(
               [
                 ['overview', 'Overview'],
@@ -519,11 +555,13 @@ export const GoogleMapCanvas: React.FC<GoogleMapCanvasProps> = ({
               <button
                 key={tabKey}
                 type="button"
+                role="tab"
+                aria-selected={cardTab === tabKey}
                 onClick={isCurrent ? () => setActiveTab(tabKey) : undefined}
                 tabIndex={isCurrent ? undefined : -1}
                 className={`px-3 py-2 border-b-2 whitespace-nowrap transition-colors ${
                   cardTab === tabKey
-                    ? 'border-blue-600 text-blue-600'
+                    ? 'border-blue-600 text-blue-600 dark:text-blue-400 font-semibold'
                     : 'border-transparent text-gray-500 hover:text-gray-800 dark:hover:text-gray-200'
                 }`}
               >
@@ -532,12 +570,12 @@ export const GoogleMapCanvas: React.FC<GoogleMapCanvasProps> = ({
             ))}
           </div>
 
-          <div className="grid grid-cols-3 gap-2 pt-1">
+          <div className="grid grid-cols-3 gap-2 pt-0.5">
             <button
               type="button"
               onClick={isCurrent ? () => setFitTrigger((c) => c + 1) : undefined}
               tabIndex={isCurrent ? undefined : -1}
-              className="flex flex-col items-center gap-1 py-2 px-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 hover:bg-blue-100 text-xs font-medium"
+              className="flex flex-col items-center gap-1 py-2 px-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50 border border-blue-100 dark:border-blue-900/50 text-xs font-medium transition-colors"
             >
               <Navigation className="w-4 h-4" />
               <span>Directions</span>
@@ -554,10 +592,10 @@ export const GoogleMapCanvas: React.FC<GoogleMapCanvasProps> = ({
                     : undefined
                 }
                 tabIndex={isCurrent ? undefined : -1}
-                className={`flex flex-col items-center gap-1 py-2 px-2 rounded-xl text-xs font-medium transition-colors ${
+                className={`flex flex-col items-center gap-1 py-2 px-2 rounded-xl text-xs font-medium transition-colors border ${
                   isCurrent && visitedFeedback
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-200'
+                    ? 'bg-emerald-600 text-white border-emerald-700'
+                    : 'bg-gray-50 dark:bg-gray-800/80 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 border-gray-200/70 dark:border-gray-700/70'
                 }`}
               >
                 <CheckCircle2 className="w-4 h-4" />
@@ -569,7 +607,7 @@ export const GoogleMapCanvas: React.FC<GoogleMapCanvasProps> = ({
                 type="button"
                 onClick={isCurrent ? () => onShare(restaurant) : undefined}
                 tabIndex={isCurrent ? undefined : -1}
-                className="flex flex-col items-center gap-1 py-2 px-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-200 text-xs font-medium"
+                className="flex flex-col items-center gap-1 py-2 px-2 rounded-xl bg-gray-50 dark:bg-gray-800/80 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 text-xs font-medium transition-colors"
               >
                 <Share2 className="w-4 h-4" />
                 <span>Share</span>
@@ -795,20 +833,16 @@ export const GoogleMapCanvas: React.FC<GoogleMapCanvasProps> = ({
           ).map((restaurant) => {
             const isSelected = selectedRestaurant?.id === restaurant.id;
             const hasDeal = Boolean(restaurant.deal);
-            const size = isSelected ? 20 : hasDeal ? 16 : 12;
-            const bgColor = isSelected
-              ? '#2563EB'
-              : hasDeal
-              ? '#10B981'
-              : '#F97316';
-            const borderColor = hasDeal ? '#FBBF24' : '#FFFFFF';
+            const size = isSelected ? 20 : 12;
+            const bgColor = isSelected ? '#2563EB' : '#F97316';
             return (
               <AdvancedMarker
                 key={restaurant.id}
                 position={{ lat: restaurant.lat, lng: restaurant.lon }}
+                zIndex={isSelected ? 50 : hasDeal ? 20 : 1}
                 title={
                   hasDeal
-                    ? `🔥 ${restaurant.deal!.price} — ${restaurant.name}`
+                    ? `🔥 ${restaurant.deal!.price} — ${restaurant.deal!.dealTitle} (${restaurant.name})`
                     : restaurant.name
                 }
                 onClick={() => {
@@ -816,17 +850,32 @@ export const GoogleMapCanvas: React.FC<GoogleMapCanvasProps> = ({
                   setPanelOpen(true);
                 }}
               >
-                <div
-                  style={{
-                    width: size,
-                    height: size,
-                    borderRadius: '9999px',
-                    backgroundColor: bgColor,
-                    border: `${hasDeal ? 3 : 2}px solid ${borderColor}`,
-                    boxShadow: '0 1px 4px rgba(0,0,0,0.35)',
-                    cursor: 'pointer',
-                  }}
-                />
+                {hasDeal ? (
+                  <div
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold tracking-tight cursor-pointer transition-transform duration-150 ${
+                      isSelected
+                        ? 'bg-blue-600 text-white ring-2 ring-amber-300 scale-110 shadow-lg'
+                        : 'bg-gradient-to-r from-amber-500 to-orange-600 text-white border border-white/90 shadow-md hover:scale-105'
+                    }`}
+                  >
+                    <span aria-hidden="true">🔥</span>
+                    <span className="tabular-nums">{restaurant.deal!.price}</span>
+                  </div>
+                ) : (
+                  <div
+                    style={{
+                      width: size,
+                      height: size,
+                      borderRadius: '9999px',
+                      backgroundColor: bgColor,
+                      border: '2px solid #FFFFFF',
+                      boxShadow: isSelected
+                        ? '0 0 0 3px rgba(37, 99, 235, 0.35), 0 2px 6px rgba(0,0,0,0.35)'
+                        : '0 1px 4px rgba(0,0,0,0.35)',
+                      cursor: 'pointer',
+                    }}
+                  />
+                )}
               </AdvancedMarker>
             );
           })}
