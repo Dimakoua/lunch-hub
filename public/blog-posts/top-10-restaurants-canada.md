@@ -64,4 +64,4 @@ Located on Niagara Street in Toronto, **Edulis** feels like an intimate dinner p
 ---
 
 ### Exploring Canada's Food Cities?
-Browse our [Toronto City Guide](/guide/toronto) or [Vancouver City Guide](/guide/vancouver), or check out our picks for [Best Quick Lunches in Toronto's Financial District](/blog/cheap-lunches-financial-district-toronto).
+Browse our [Best Lunch in Toronto Guide](/blog/best-lunch-toronto), [Best Casual Dining Restaurant Chains in Canada](/blog/best-casual-dining-chains-canada), or [Toronto City Guide](/guide/toronto) and [Vancouver City Guide](/guide/vancouver).

@@ -33,7 +33,7 @@ Toronto is one of the best lunch cities in North America—if you know which nei
 
 1. **[Pai Northern Thai Kitchen](/restaurants?location=18+Duncan+St+Toronto&place=Pai&view=map) (Entertainment District):** Unbeatable Khao Soi and vibrant midday energy.
 2. **[Banh Mi Boys](/restaurants?location=392+Queen+St+W+Toronto&place=Banh+Mi+Boys&view=map) (Queen West):** Fast, crispy pork belly banh mi and steamed baos under \$15.
-3. **[Piano Piano](/restaurants?location=Piano+Piano+Mount+Pleasant+Toronto&place=Piano+Piano&view=map) (Midtown & Downtown):** Wood-fired pizzas and pasta in a lively dining room.
+3. **[Piano Piano](/restaurants?location=Piano+Piano+Mount+Pleasant+Toronto&place=Piano+Piano&view=map) (Midtown & Downtown):** Wood-fired pizzas and pasta in a lively dining room ([see all locations & brunch](/blog/piano-piano-toronto-locations-guide)).
 4. **[Ho Ga](/restaurants?location=121+King+St+W+Toronto&place=Ho+Ga&view=map) (PATH — 121 King St W):** Downtown's fastest, highest-value Korean rice box.
 5. **[Carousel Bakery](/restaurants?location=St+Lawrence+Market+Toronto&place=Carousel+Bakery&view=map) (St. Lawrence Market):** The classic Toronto peameal bacon sandwich.
 
@@ -41,3 +41,5 @@ Toronto is one of the best lunch cities in North America—if you know which nei
 
 ### Let Lunch Hub Pick Your Spot Today
 Can't agree with coworkers on where to eat? Open the [Lunch Hub Live Map](/restaurants) to filter by **Open Now** and walking distance, start a [Group Lunch Poll](/poll), or browse the [Toronto City & Cuisine Guide](/guide/toronto).
+
+Looking beyond independent Toronto spots? Explore our [Top 10 Restaurants in Canada](/blog/top-10-restaurants-canada), [Best Casual Dining Chains in Canada](/blog/best-casual-dining-chains-canada), or [Most Unique Restaurants in the World](/blog/most-unique-restaurants-world).

@@ -70,4 +70,4 @@ Named after Bangkok's famous weekend market, **Jatujak** serves bold, aromatic T
 ---
 
 ### Heading Slightly Further South?
-If you're closer to Eglinton or Davisville, read our [Best Restaurants & Lunch Spots in Midtown Toronto](/blog/toronto-midtown-dining), or use the [Lunch Hub Interactive Map](/restaurants) to see what's open near your exact address right now.
+If you're closer to Eglinton or Davisville, read our [Best Restaurants & Lunch Spots in Midtown Toronto](/blog/toronto-midtown-dining), browse our full [Best Lunch in Toronto Guide](/blog/best-lunch-toronto), or use the [Lunch Hub Interactive Map](/restaurants) to see what's open near your exact address right now.

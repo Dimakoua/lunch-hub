@@ -74,4 +74,4 @@ At 610 College St, **PG Clucks** serves crispy, juicy fried chicken sandwiches t
 ---
 
 ### Discover More Hidden Spots Near You
-Want to find underrated eateries within walking distance of your office or hotel? Open the [Lunch Hub Interactive Map](/restaurants), filter by **Open Now**, or check out our [Toronto Midtown Dining Guide](/blog/toronto-midtown-dining) and [Financial District Under-$15 Lunches](/blog/cheap-lunches-financial-district-toronto).
+Want to find underrated eateries within walking distance of your office or hotel? Open the [Lunch Hub Interactive Map](/restaurants), filter by **Open Now**, or explore our [Best Lunch in Toronto Guide](/blog/best-lunch-toronto), [Toronto Midtown Dining Guide](/blog/toronto-midtown-dining), [Best Jerk Chicken in Toronto](/blog/the-real-jerk-toronto), and [Most Unique Restaurants in the World](/blog/most-unique-restaurants-world).

@@ -36,4 +36,4 @@ A five-minute walk north of King West, **Banh Mi Boys** is unbeatable for a fast
 - **Best for:** Budget-friendly lunches on the go.
 
 ## How to Decide Where to Eat on King West
-Can't get your team to agree on tacos vs. pasta? Use the [Lunch Hub Toronto Guide](/guide/toronto) to filter nearby spots by cuisine and walking distance, or spin the wheel on the [Lunch Hub Map](/restaurants) to let fate decide.
+Can't get your team to agree on tacos vs. pasta? Check out our [Best Lunch in Toronto Guide](/blog/best-lunch-toronto), use the [Lunch Hub Toronto Guide](/guide/toronto) to filter nearby spots by cuisine and walking distance, or spin the wheel on the [Lunch Hub Map](/restaurants) to let fate decide.

@@ -190,13 +190,21 @@ const HomePage: React.FC<HomePageProps> = ({
             <p className="text-slate-400 text-lg mb-8 font-medium">
               Not sure what you're craving? Browse our expert city guides for the best-rated lunch spots by cuisine.
             </p>
-            <Link
-              to="/guide"
-              className="inline-flex items-center gap-2 bg-white text-slate-900 hover:scale-[1.05] transition-transform px-8 py-4 rounded-2xl font-black w-fit"
-            >
-              Browse Guides
-              <ArrowRight className="w-5 h-5" />
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/guide"
+                className="inline-flex items-center gap-2 bg-white text-slate-900 hover:scale-[1.05] transition-transform px-8 py-4 rounded-2xl font-black w-fit"
+              >
+                Browse Guides
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+              <Link
+                to="/guide/toronto"
+                className="inline-flex items-center gap-2 bg-white/10 text-white hover:bg-white/20 transition-colors px-6 py-4 rounded-2xl font-bold w-fit"
+              >
+                Toronto Guide
+              </Link>
+            </div>
           </div>
 
           <div className="bg-gradient-to-br from-blue-600 to-emerald-600 dark:from-dark-primary dark:to-orange-500 p-12 rounded-[3rem] text-white flex flex-col justify-center relative overflow-hidden">
@@ -209,13 +217,21 @@ const HomePage: React.FC<HomePageProps> = ({
             <p className="text-blue-50 text-lg mb-8 font-medium">
               Read our latest blog posts for restaurant reviews, dining tips, and healthy lunch habits.
             </p>
-            <Link
-              to="/blog"
-              className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md border border-white/30 text-white hover:bg-white/30 transition-all px-8 py-4 rounded-2xl font-black w-fit"
-            >
-              Read Blog
-              <ArrowRight className="w-5 h-5" />
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/blog"
+                className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md border border-white/30 text-white hover:bg-white/30 transition-all px-8 py-4 rounded-2xl font-black w-fit"
+              >
+                Read Blog
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+              <Link
+                to="/blog/best-lunch-toronto"
+                className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20 transition-all px-6 py-4 rounded-2xl font-bold w-fit"
+              >
+                Best Lunch in Toronto
+              </Link>
+            </div>
           </div>
         </div>
 

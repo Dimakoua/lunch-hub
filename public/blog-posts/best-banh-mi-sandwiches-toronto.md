@@ -30,4 +30,4 @@ Located right across from Trinity Bellwoods Park, **Lambo's Deli** has become a 
 - **Pro tip:** One large sub is easily enough for two meals, making it a sneaky good value.
 
 ## Looking for More Budget Lunches in Toronto?
-If you work in the core, check out our guide to [Best Quick Lunches in the Financial District for Under \$15](/blog/cheap-lunches-financial-district-toronto), or explore more affordable eateries on the [Lunch Hub Toronto Guide](/guide/toronto).
+If you work in the core, check out our guide to [Best Quick Lunches in the Financial District for Under \$15](/blog/cheap-lunches-financial-district-toronto), [Quick Lunch in Downtown Toronto](/blog/quick-lunch-downtown-toronto), or our complete [Best Lunch in Toronto Guide](/blog/best-lunch-toronto).

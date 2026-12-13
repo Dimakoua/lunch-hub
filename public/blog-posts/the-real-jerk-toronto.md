@@ -65,4 +65,4 @@ Located at **842 Gerrard Street East**, **The Real Jerk** has been a Toronto Car
 ---
 
 ### Can't Pick Just One?
-If half your group wants stuffed patties from Allwyn's and the other half wants The Real Jerk on Gerrard, load your favourites into the [Lunch Hub Spin Wheel](/wheel) or explore nearby spots on the [Toronto City Guide](/guide/toronto).
+If half your group wants stuffed patties from Allwyn's and the other half wants The Real Jerk on Gerrard, load your favourites into the [Lunch Hub Spin Wheel](/wheel), explore our [Best Lunch in Toronto Guide](/blog/best-lunch-toronto), or browse nearby spots on the [Toronto City Guide](/guide/toronto).

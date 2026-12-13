@@ -590,6 +590,43 @@ const CityGuidePage: React.FC = () => {
             </div>
           </section>
 
+          {/* Toronto Neighbourhood Blog Guides Cross-Links */}
+          {currentCity.slug === 'toronto' && (
+            <section className="mb-20">
+              <h2 className="text-3xl font-black text-slate-900 dark:text-dark-text mb-4 text-center">
+                Toronto Neighbourhood &amp; <GradientText>Lunch Guides</GradientText>
+              </h2>
+              <p className="text-slate-500 dark:text-dark-text-secondary text-center max-w-2xl mx-auto mb-10 font-medium">
+                Dive deeper into Toronto&apos;s best lunch neighbourhoods, budget eats, and local favourites.
+              </p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  { to: '/blog/best-lunch-toronto', title: 'Best Lunch in Toronto', desc: 'Complete neighbourhood-by-neighbourhood hub' },
+                  { to: '/blog/toronto-midtown-dining', title: 'Midtown Toronto Dining', desc: 'Yonge & Eglinton, Davisville & Mount Pleasant' },
+                  { to: '/blog/cheap-lunches-financial-district-toronto', title: 'Financial District Under $15', desc: 'Fast & filling PATH lunch spots' },
+                  { to: '/blog/quick-lunch-downtown-toronto', title: 'Quick Downtown Lunches', desc: 'Union, Queen West & Chinatown under $18' },
+                  { to: '/blog/best-uptown-north-york-restaurants-toronto', title: 'Uptown & North York', desc: 'York Mills, Lawrence, Sheppard & Finch' },
+                  { to: '/blog/hidden-gems-toronto-restaurants', title: 'Hidden Gem Restaurants', desc: 'Underrated dumplings, momos & udon' },
+                  { to: '/blog/best-lunch-spots-king-west-toronto', title: 'King West Lunch Spots', desc: 'Tacos, client-lunch Italian & Thai' },
+                  { to: '/blog/the-real-jerk-toronto', title: 'Best Jerk Chicken', desc: 'The Real Jerk, Chris Jerk & Allwyn’s' },
+                ].map((guide) => (
+                  <Link
+                    key={guide.to}
+                    to={guide.to}
+                    className="group p-6 bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-[1.5rem] transition-all hover:border-blue-400 dark:hover:border-dark-primary hover:-translate-y-0.5"
+                  >
+                    <h3 className="text-base font-black text-slate-900 dark:text-dark-text group-hover:text-blue-600 dark:group-hover:text-dark-primary transition-colors mb-1.5">
+                      {guide.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-dark-text-secondary font-medium leading-relaxed">
+                      {guide.desc}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Final CTA */}
           <div className="bg-slate-900 dark:bg-dark-card rounded-[3rem] p-8 sm:p-16 text-center relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-blue-600/20 to-emerald-600/20 pointer-events-none" />

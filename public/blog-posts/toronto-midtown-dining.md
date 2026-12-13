@@ -44,7 +44,7 @@ Located in the historic Postal Station K building at Yonge and Eglinton (2388 Yo
 ## 3. [Piano Piano](/restaurants?location=Piano+Piano+Mount+Pleasant+Toronto&place=Piano+Piano&view=map) — Playful Italian on Mount Pleasant
 With its vibrant floral exterior and whimsical interior at 623 Mount Pleasant Rd, **Piano Piano** brings serious flavour and fun to Midtown dining. Chef Victor Barry serves up soulful Italian food, including blistered wood-fired pizzas, rich pastas, and crispy veal parmigiana.
 - **Must-Try:** Sweet Hornet pizza, Mushroom Cavatelli, and the Nutella tiramisu.
-- **Best For:** Group lunches, birthdays, and lively weekend dining.
+- **Best For:** Group lunches, birthdays, and lively weekend dining. Compare all locations in our [Piano Piano Toronto Locations & Brunch Guide](/blog/piano-piano-toronto-locations-guide).
 
 ## 4. [Tabülè Middle Eastern Cuisine](/restaurants?location=Tabule+Yonge+St+Toronto&place=Tabule&view=map) — Davisville Favourite
 For some of the freshest Middle Eastern food in Toronto, head to **Tabülè** (2009 Yonge St, near Davisville Station). Their creamy hummus, pillowy house-baked pita, and charcoal-grilled kebabs make it a standout for both light weekday lunches and lingering dinners.
@@ -74,6 +74,7 @@ Tucked away in a residential building near St. Clair West (1 Benvenuto Pl), **Sc
 ---
 
 ## Explore More Toronto Neighborhoods
+- See the full city overview in our [Best Lunch in Toronto Guide](/blog/best-lunch-toronto) or national picks in [Top 10 Restaurants in Canada](/blog/top-10-restaurants-canada).
 - Heading north? Check out our guide to the [Best Uptown & North York Restaurants in Toronto](/blog/best-uptown-north-york-restaurants-toronto).
 - Working downtown? See our picks for [Quick Lunches in the Financial District Under \$15](/blog/cheap-lunches-financial-district-toronto).
 - Want to see what's open right around you? Open the [Lunch Hub Interactive Map](/restaurants) or browse the [Toronto City Dining Guide](/guide/toronto).

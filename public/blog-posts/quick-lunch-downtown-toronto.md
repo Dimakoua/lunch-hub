@@ -59,4 +59,6 @@ Need a 5-minute lunch? **Fresca's** giant slices brushed with garlic-basil oil a
 
 ### Can't Decide Where to Go for Lunch Today?
 - Looking strictly in the PATH under \$15? Read our [Financial District Under-\$15 Lunch Guide](/blog/cheap-lunches-financial-district-toronto).
+- Craving sandwiches or Caribbean? Check out [Best Bánh Mì & Sandwiches in Toronto](/blog/best-banh-mi-sandwiches-toronto) and [Best Jerk Chicken in Toronto](/blog/the-real-jerk-toronto).
+- Want to browse every neighbourhood? See our [Best Lunch in Toronto Guide](/blog/best-lunch-toronto) or [8 Hidden Gem Restaurants in Toronto](/blog/hidden-gems-toronto-restaurants).
 - Want to see what's **Open Now** within a 5-minute walk? Use the [Lunch Hub Live Map](/restaurants) or spin the [Lunch Hub Wheel](/wheel) to pick in 10 seconds.
