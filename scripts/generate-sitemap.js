@@ -79,11 +79,14 @@ async function generateSitemap() {
       lastmod: new Date().toISOString(),
     });
 
-    // Add city+cuisine combinations
-    if (city.cuisines && Array.isArray(city.cuisines)) {
+    // Add city+cuisine combinations only when the city has curated recommendations for that cuisine
+    if (city.cuisines && Array.isArray(city.cuisines) && Array.isArray(city.recommendations)) {
       city.cuisines.forEach((cuisineName) => {
         const cuisine = cuisines.find(c => c.name === cuisineName);
-        if (cuisine) {
+        const hasRecs = cuisine && city.recommendations.some(
+          (r) => (r.cuisine || '').toLowerCase() === cuisine.name.toLowerCase()
+        );
+        if (cuisine && hasRecs) {
           sitemapStream.write({
             url: `/guide/${city.slug}/${cuisine.id}`,
             changefreq: 'weekly',

@@ -146,6 +146,29 @@ function run() {
   };
 
   // 1. Home / Map route (/)
+  const homeFaqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How does Lunch Hub help me decide where to eat lunch?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Enter any address or use your current location to see nearby restaurants on a live map, filter by cuisine or walking distance, spin the lunch wheel, or create a shareable group poll.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is Lunch Hub free and does it require an account?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Lunch Hub is 100% free with no sign-up required for searching, spinning the wheel, or voting in group lunch polls.',
+        },
+      },
+    ],
+  };
+
   writeRouteHtml(
     '/',
     buildPageHtml(template, {
@@ -154,8 +177,8 @@ function run() {
       description:
         'Not sure where to go for lunch? See nearby restaurants on a live map, filter by cuisine & Open Now, or spin the wheel to decide in 10 seconds. Free, no sign-up.',
       keywords: 'where to eat lunch, where to go for lunch, restaurants near me, lunch map, lunch hub',
-      schemas: [softwareSchema],
-      bodyHtml: `<main><h1>Where to Eat Lunch Near You?</h1><p>Explore nearby restaurants on Lunch Hub's live interactive map, filter by Open Now or cuisine, vote in group lunch polls, or spin the lunch wheel.</p><nav><a href="/restaurants">Lunch Picker</a> | <a href="/guide/toronto">Toronto Dining Guide</a> | <a href="/blog">Toronto Food Blog</a></nav></main>`,
+      schemas: [softwareSchema, homeFaqSchema],
+      bodyHtml: `<main><h1>Where to Eat Lunch Near You?</h1><p>Stop debating where to go for lunch. Lunch Hub lets you explore nearby restaurants on a live interactive map, filter by cuisine, walking distance, or price, spin the random lunch wheel, or start a group lunch poll with coworkers in seconds.</p><section><h2>How Lunch Hub Works</h2><ul><li><strong>Live Restaurant Map:</strong> Search any address or use GPS to see nearby lunch spots immediately.</li><li><strong>Spin the Lunch Wheel:</strong> Can't decide? Let the random restaurant wheel pick a spot from your filtered list.</li><li><strong>Group Lunch Polls &amp; Swipe Match:</strong> Share a link with your team to vote in 1 click—no login required.</li></ul></section><nav><a href="/restaurants">Lunch Picker</a> | <a href="/guide">City Dining Guides</a> | <a href="/guide/toronto">Toronto Dining Guide</a> | <a href="/blog">Food Guides &amp; Blog</a> | <a href="/blog/how-to-decide-where-to-eat-lunch">How to Decide Where to Eat</a></nav></main>`,
     })
   );
 
@@ -168,8 +191,8 @@ function run() {
       description:
         'Stop debating where to eat lunch. Enter any address to explore nearby restaurants, filter by Open Now or price, vote in group polls, or spin the lunch wheel.',
       keywords: 'where to go for lunch, where to eat lunch, lunch picker, random restaurant generator, lunch hub',
-      schemas: [softwareSchema],
-      bodyHtml: `<main><h1>Decide Lunch Faster with Lunch Hub</h1><p>Enter your address or use your current location to find open restaurants near you, spin the wheel, or start a group lunch poll.</p><nav><a href="/">Live Map</a> | <a href="/guide/toronto">Toronto Guide</a> | <a href="/blog/toronto-midtown-dining">Midtown Toronto Dining</a> | <a href="/blog/cheap-lunches-financial-district-toronto">Financial District Under $15</a></nav></main>`,
+      schemas: [softwareSchema, homeFaqSchema],
+      bodyHtml: `<main><h1>Decide Lunch Faster with Lunch Hub</h1><p>Enter your address or use your current location to discover top-rated restaurants near you. Filter by cuisine, walking radius, or deals, spin the random restaurant picker wheel, or launch a group lunch poll with no sign-up required.</p><section><h2>Popular Toronto &amp; City Lunch Guides</h2><ul><li><a href="/blog/best-lunch-toronto">Best Lunch in Toronto: Neighbourhood Guide</a></li><li><a href="/blog/cheap-lunches-financial-district-toronto">Best Quick Lunches in the Financial District Under $15</a></li><li><a href="/blog/toronto-midtown-dining">Best Restaurants &amp; Lunch Spots in Midtown Toronto</a></li><li><a href="/guide/toronto">Toronto City Dining Guide</a></li></ul></section><nav><a href="/">Live Map</a> | <a href="/guide">All City Guides</a> | <a href="/blog">Lunch Hub Blog</a></nav></main>`,
     })
   );
 
@@ -296,8 +319,11 @@ function run() {
     routeCount++;
 
     for (const cuisine of cityCuisines) {
-      const matchingRecs = (city.recommendations || [])
-        .filter((r) => (r.cuisine || '').toLowerCase() === cuisine.name.toLowerCase())
+      const matchingRecsList = (city.recommendations || [])
+        .filter((r) => (r.cuisine || '').toLowerCase() === cuisine.name.toLowerCase());
+      if (matchingRecsList.length === 0) continue;
+
+      const matchingRecs = matchingRecsList
         .map((r) => `<li><strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.area)}): ${escapeHtml(r.whyGo)}${r.mustTry ? ` — Must try: ${escapeHtml(r.mustTry)}` : ''}</li>`)
         .join('');
 

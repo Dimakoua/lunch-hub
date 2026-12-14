@@ -124,6 +124,7 @@ const CityGuidePage: React.FC = () => {
       <main className="min-h-screen bg-slate-50 dark:bg-dark-background">
         <Helmet>
           <title>{getTitle()}</title>
+          {cuisineRecommendations.length === 0 && <meta name="robots" content="noindex, follow" />}
           <meta name="description" content={getDescription()} />
           <meta name="keywords" content={`best ${currentCuisine.name.toLowerCase()} restaurants ${currentCity.name}, ${currentCity.name} lunch spots, ${currentCuisine.name} food ${currentCity.name}, lunch hub guide`} />
           <link rel="canonical" href={getCanonical()} />
@@ -400,6 +401,7 @@ const CityGuidePage: React.FC = () => {
       <main className="min-h-screen bg-slate-50 dark:bg-dark-background">
         <Helmet>
           <title>{getTitle()}</title>
+          {cuisineRecommendations.length === 0 && <meta name="robots" content="noindex, follow" />}
           <meta name="description" content={getDescription()} />
           <meta name="keywords" content={`best restaurants in ${currentCity.name}, ${currentCity.name} lunch guide, where to eat in ${currentCity.name}, ${currentCity.name} food culture`} />
           <link rel="canonical" href={getCanonical()} />
