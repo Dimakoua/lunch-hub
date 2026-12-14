@@ -1,5 +1,5 @@
 import { useState, useEffect, lazy, Suspense, useMemo, useCallback, useRef } from 'react';
-import { Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { CookieConsent } from './components/CookieConsent';
 import { Footer } from './components/Footer';
@@ -808,6 +808,7 @@ function App() {
           <Route path="/guide" element={<CityGuidePage />} />
           <Route path="/guide/:city" element={<CityGuidePage />} />
           <Route path="/guide/:city/:cuisine" element={<CityGuidePage />} />
+          <Route path="/match" element={<Navigate to="/?view=poll" replace />} />
           <Route path="/poll/:id" element={<PollPage />} />
           <Route path="/match/:id" element={<MatchPage />} />
           <Route

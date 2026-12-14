@@ -1,0 +1,17 @@
+# 301 redirects for retired/moved pages so crawlers don't hit SPA noindex fallbacks
+/match /?view=poll 301
+/blog/top-5-restaurants-toronto /blog/best-lunch-toronto 301
+/blog/top-5-restaurants-nyc /guide/new-york 301
+/blog/top-5-restaurants-chicago /guide/chicago 301
+/blog/top-5-restaurants-la /guide/los-angeles 301
+/blog/top-5-restaurants-miami /guide/miami 301
+/blog/top-5-restaurants-dubai /guide/dubai 301
+/blog/restaurant-reviews-asian-cities /guide/tokyo 301
+/blog/restaurant-reviews-european-cities /guide/paris 301
+/blog/5-tips-for-a-healthier-lunch /blog 301
+/blog/my-first-blog-post /blog 301
+/blog/benefits-of-good-lunch /blog 301
+/blog/delicious-lunch-spots /blog 301
+/blog/exploring-different-cuisines /guide 301
+/blog/lunch-on-a-budget /blog/cheap-lunches-financial-district-toronto 301
+/blog/quick-and-delicious-lunches /blog/quick-lunch-downtown-toronto 301

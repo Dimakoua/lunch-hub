@@ -276,32 +276,41 @@ function run() {
     const recsHtml = (city.recommendations || [])
       .map((r) => `<li><strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.cuisine)} — ${escapeHtml(r.area)}): ${escapeHtml(r.whyGo)}</li>`)
       .join('');
+    const cityCuisines = (city.cuisines || [])
+      .map((cuisineName) => cuisines.find((c) => c.name === cuisineName))
+      .filter(Boolean);
+    const cuisineLinksHtml = cityCuisines
+      .map((c) => `<li><a href="/guide/${city.slug}/${c.id}">${escapeHtml(c.name)} in ${escapeHtml(city.name)}</a></li>`)
+      .join('');
+    const bestAreasHtml = (city.bestAreas || []).map((a) => escapeHtml(a)).join(', ');
+
     writeRouteHtml(
       `/guide/${city.slug}`,
       buildPageHtml(template, {
         route: `/guide/${city.slug}`,
         title: `Best Lunch Spots & Restaurants in ${city.name} | Lunch Hub`,
         description: city.description,
-        bodyHtml: `<main><h1>Best Restaurants & Lunch Spots in ${escapeHtml(city.name)}</h1><p>${escapeHtml(city.longDescription || city.description)}</p><ul>${recsHtml}</ul></main>`,
+        bodyHtml: `<main><h1>Best Restaurants &amp; Lunch Spots in ${escapeHtml(city.name)}</h1><p>${escapeHtml(city.longDescription || city.description)}</p>${city.lunchCulture ? `<section><h2>Lunch Culture in ${escapeHtml(city.name)}</h2><p>${escapeHtml(city.lunchCulture)}</p></section>` : ''}${bestAreasHtml ? `<p><strong>Top Neighborhoods:</strong> ${bestAreasHtml}</p>` : ''}${recsHtml ? `<section><h2>Top Picks</h2><ul>${recsHtml}</ul></section>` : ''}${cuisineLinksHtml ? `<section><h2>Browse by Cuisine</h2><ul>${cuisineLinksHtml}</ul></section>` : ''}<nav><a href="/guide">All City Guides</a> | <a href="/restaurants">Find Nearby Restaurants</a></nav></main>`,
       })
     );
     routeCount++;
 
-    if (Array.isArray(city.cuisines)) {
-      for (const cuisineName of city.cuisines) {
-        const cuisine = cuisines.find((c) => c.name === cuisineName);
-        if (!cuisine) continue;
-        writeRouteHtml(
-          `/guide/${city.slug}/${cuisine.id}`,
-          buildPageHtml(template, {
-            route: `/guide/${city.slug}/${cuisine.id}`,
-            title: `Best ${cuisine.name} Restaurants in ${city.name} | Lunch Hub`,
-            description: `Discover the best ${cuisine.name} restaurants and lunch spots in ${city.name}. Filter by Open Now, walking distance, and top picks on Lunch Hub.`,
-            bodyHtml: `<main><h1>Best ${escapeHtml(cuisine.name)} Restaurants in ${escapeHtml(city.name)}</h1><p>Explore top-rated ${escapeHtml(cuisine.name)} lunch and dinner spots in ${escapeHtml(city.name)} on Lunch Hub.</p></main>`,
-          })
-        );
-        routeCount++;
-      }
+    for (const cuisine of cityCuisines) {
+      const matchingRecs = (city.recommendations || [])
+        .filter((r) => (r.cuisine || '').toLowerCase() === cuisine.name.toLowerCase())
+        .map((r) => `<li><strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.area)}): ${escapeHtml(r.whyGo)}${r.mustTry ? ` — Must try: ${escapeHtml(r.mustTry)}` : ''}</li>`)
+        .join('');
+
+      writeRouteHtml(
+        `/guide/${city.slug}/${cuisine.id}`,
+        buildPageHtml(template, {
+          route: `/guide/${city.slug}/${cuisine.id}`,
+          title: `Best ${cuisine.name} Restaurants in ${city.name} | Lunch Hub`,
+          description: `Discover the best ${cuisine.name} restaurants and lunch spots in ${city.name}. Filter by Open Now, walking distance, and top picks on Lunch Hub.`,
+          bodyHtml: `<main><h1>Best ${escapeHtml(cuisine.name)} Restaurants in ${escapeHtml(city.name)}</h1><p>${escapeHtml(cuisine.description || `Explore top-rated ${cuisine.name} lunch and dinner spots in ${city.name} on Lunch Hub.`)}</p>${cuisine.typicalDishes ? `<p><strong>Popular Dishes:</strong> ${escapeHtml(cuisine.typicalDishes)}</p>` : ''}${cuisine.tips ? `<p><strong>Ordering Tips:</strong> ${escapeHtml(cuisine.tips)}</p>` : ''}${cuisine.priceRange ? `<p><strong>Typical Price:</strong> ${escapeHtml(cuisine.priceRange)} — ${escapeHtml(cuisine.bestFor || '')}</p>` : ''}${matchingRecs ? `<section><h2>Recommended ${escapeHtml(cuisine.name)} Spots in ${escapeHtml(city.name)}</h2><ul>${matchingRecs}</ul></section>` : ''}${bestAreasHtml ? `<p><strong>Popular Neighborhoods in ${escapeHtml(city.name)}:</strong> ${bestAreasHtml}</p>` : ''}<nav><a href="/guide/${city.slug}">${escapeHtml(city.name)} Dining Guide</a> | <a href="/guide">All Cities</a> | <a href="/restaurants">Open Live Map</a></nav></main>`,
+        })
+      );
+      routeCount++;
     }
   }
 

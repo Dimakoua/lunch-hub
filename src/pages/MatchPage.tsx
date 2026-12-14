@@ -193,6 +193,10 @@ export const MatchPage: React.FC = () => {
   if (error || !room) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-dark-background p-6">
+        <Helmet>
+          <title>Match Room Not Found - Lunch Hub</title>
+          <meta name="robots" content="noindex, nofollow" />
+        </Helmet>
         <AlertCircle className="w-16 h-16 text-red-500 mb-4" />
         <h2 className="text-2xl font-bold text-slate-900 dark:text-dark-text mb-2">Room Error</h2>
         <p className="text-slate-600 dark:text-dark-text-secondary mb-6">{error}</p>
@@ -208,6 +212,7 @@ export const MatchPage: React.FC = () => {
     <div className="min-h-screen bg-slate-50 dark:bg-dark-background pb-20 pt-6 px-4 sm:px-6 relative overflow-hidden">
       <Helmet>
         <title>Swipe to Match Lunch - Lunch Hub</title>
+        <meta name="robots" content="noindex, nofollow" />
         <meta name="description" content="Swipe on restaurants with your friends to find the perfect match!" />
       </Helmet>
 

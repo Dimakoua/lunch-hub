@@ -695,11 +695,11 @@ const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
           }
         />
         <meta name="keywords" content="where to eat lunch, where to go for lunch, restaurants near me, lunch map, restaurant map, find food, nearby eateries, lunch hub" />
-        <link rel="canonical" href={`${origin}${pageLocation.pathname}`} />
+        <link rel="canonical" href={`${origin}/`} />
         <meta property="og:title" content="Where to Eat Lunch Near You? Live Map & Picker | Lunch Hub" />
         <meta property="og:description" content="Not sure where to go for lunch? See nearby restaurants on a live map, filter by cuisine & walking distance, or spin the wheel to decide in 10 seconds." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${origin}${pageLocation.pathname}`} />
+        <meta property="og:url" content={`${origin}/`} />
         <meta property="og:image" content={`${origin}/images/lunchhub-og-image.png`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Where to Eat Lunch Near You? Live Map & Picker | Lunch Hub" />

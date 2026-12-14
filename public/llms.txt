@@ -6,7 +6,7 @@
 
 - [Interactive Restaurant Map](https://thelunchub.com/): Filter nearby eateries by cuisine, distance, price, dietary needs, and open-now status.
 - [Lunch Picker Landing Page](https://thelunchub.com/restaurants): Enter any address or use GPS to find restaurants and spin the lunch wheel.
-- [Group Lunch Polls & Match](https://thelunchub.com/match): Vote with coworkers or friends to pick a lunch spot fast.
+- [Group Lunch Polls & Match](https://thelunchub.com/?view=poll): Vote with coworkers or friends to pick a lunch spot fast.
 - [City & Cuisine Guides](https://thelunchub.com/guide): Curated local dining guides by city and cuisine, including [Toronto](https://thelunchub.com/guide/toronto).
 
 ## Toronto & Canada Food Guides (Blog)
