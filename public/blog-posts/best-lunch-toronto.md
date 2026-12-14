@@ -25,21 +25,25 @@ Toronto is one of the best lunch cities in North America—if you know which nei
 | **Midtown (Yonge & Eglinton)** | Grazie, Stock Bar, Piano Piano, Tabülè, Oretta | Sit-down & patio dining | [Midtown Toronto Dining](/blog/toronto-midtown-dining) |
 | **Uptown & North York** | Auberge du Pommier, Stack, Nome Izakaya, Sang-Ji | North-end lunches & dinners | [Uptown & North York Guide](/blog/best-uptown-north-york-restaurants-toronto) |
 | **East End & Scarborough** | The Real Jerk, Chris Jerk, Allwyn's Bakery | Authentic jerk chicken | [Best Jerk Chicken in Toronto](/blog/the-real-jerk-toronto) |
-| **Kensington & Parkdale** | Manpuku, Loga's Corner, Gus Tacos, Rasta Pasta | Underrated hidden gems | [Toronto Hidden Gems](/blog/hidden-gems-toronto-restaurants) |
+| **Kensington & Chinatown** | Seven Lives Tacos, Banh Mi Nguyen Huong, Juicy Dumpling | Street food & cheap eats | [Kensington & Chinatown Lunch](/blog/best-lunch-kensington-market-chinatown-toronto) |
+| **Patios (Core & Midtown)** | Gusto 101, El Catrin, Terroni Adelaide | Sunny team & client lunches | [Best Lunch Patios in Toronto](/blog/best-lunch-patios-toronto) |
+| **Halal Lunches** | Naan Kabob, Shelby's Shawarma, Paramount | Halal wraps & grilled platters | [Best Halal Lunch in Toronto](/blog/best-halal-lunch-toronto) |
+| **Healthy & Vegan** | Kupfert & Kim, Impact Kitchen, Fresh | Grain bowls & plant-based | [Healthy & Vegan Lunch Toronto](/blog/best-healthy-vegan-lunch-toronto) |
+| **Parkdale & Hidden Gems** | Manpuku, Loga's Corner, Gus Tacos | Underrated local gems | [Toronto Hidden Gems](/blog/hidden-gems-toronto-restaurants) |
 
 ---
 
 ## Top 5 All-Around Lunch Picks in Toronto
 
-1. **[Pai Northern Thai Kitchen](/restaurants?location=18+Duncan+St+Toronto&place=Pai&view=map) (Entertainment District):** Unbeatable Khao Soi and vibrant midday energy.
-2. **[Banh Mi Boys](/restaurants?location=392+Queen+St+W+Toronto&place=Banh+Mi+Boys&view=map) (Queen West):** Fast, crispy pork belly banh mi and steamed baos under \$15.
-3. **[Piano Piano](/restaurants?location=Piano+Piano+Mount+Pleasant+Toronto&place=Piano+Piano&view=map) (Midtown & Downtown):** Wood-fired pizzas and pasta in a lively dining room ([see all locations & brunch](/blog/piano-piano-toronto-locations-guide)).
-4. **[Ho Ga](/restaurants?location=121+King+St+W+Toronto&place=Ho+Ga&view=map) (PATH — 121 King St W):** Downtown's fastest, highest-value Korean rice box.
-5. **[Carousel Bakery](/restaurants?location=St+Lawrence+Market+Toronto&place=Carousel+Bakery&view=map) (St. Lawrence Market):** The classic Toronto peameal bacon sandwich.
+1. **[Pai Northern Thai Kitchen](/?location=18+Duncan+St+Toronto&place=Pai&view=map) (Entertainment District):** Unbeatable Khao Soi and vibrant midday energy.
+2. **[Banh Mi Boys](/?location=392+Queen+St+W+Toronto&place=Banh+Mi+Boys&view=map) (Queen West):** Fast, crispy pork belly banh mi and steamed baos under \$15.
+3. **[Piano Piano](/?location=Piano+Piano+Mount+Pleasant+Toronto&place=Piano+Piano&view=map) (Midtown & Downtown):** Wood-fired pizzas and pasta in a lively dining room ([see all locations & brunch](/blog/piano-piano-toronto-locations-guide)).
+4. **[Ho Ga](/?location=121+King+St+W+Toronto&place=Ho+Ga&view=map) (PATH — 121 King St W):** Downtown's fastest, highest-value Korean rice box.
+5. **[Carousel Bakery](/?location=St+Lawrence+Market+Toronto&place=Carousel+Bakery&view=map) (St. Lawrence Market):** The classic Toronto peameal bacon sandwich.
 
 ---
 
 ### Let Lunch Hub Pick Your Spot Today
-Can't agree with coworkers on where to eat? Open the [Lunch Hub Live Map](/restaurants) to filter by **Open Now** and walking distance, start a [Group Lunch Poll](/poll), or browse the [Toronto City & Cuisine Guide](/guide/toronto).
+Can't agree with coworkers on where to eat? Open the [Lunch Hub Live Map](/) to filter by cuisine and walking distance, read our [5 Fast Ways to Decide Where to Eat Lunch](/blog/how-to-decide-where-to-eat-lunch), start a [Group Lunch Poll](/?view=poll), or browse the [Toronto City & Cuisine Guide](/guide/toronto).
 
 Looking beyond independent Toronto spots? Explore our [Top 10 Restaurants in Canada](/blog/top-10-restaurants-canada), [Best Casual Dining Chains in Canada](/blog/best-casual-dining-chains-canada), or [Most Unique Restaurants in the World](/blog/most-unique-restaurants-world).

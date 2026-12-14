@@ -87,6 +87,26 @@ export const Footer: React.FC = () => {
                     Quick Downtown Lunches
                   </Link>
                 </li>
+                <li>
+                  <Link to="/blog/best-halal-lunch-toronto" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                    Halal Lunch in Toronto
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/blog/best-healthy-vegan-lunch-toronto" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                    Healthy &amp; Vegan Lunch
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/blog/best-lunch-patios-toronto" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                    Best Lunch Patios
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/blog/how-to-decide-where-to-eat-lunch" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                    Lunch Picker &amp; Polls Guide
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>
