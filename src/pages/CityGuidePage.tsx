@@ -577,16 +577,34 @@ const CityGuidePage: React.FC = () => {
               {currentCity.cuisines.map((cuisineName) => {
                 const cuisineObj = data.cuisines.find(c => c.name === cuisineName);
                 if (!cuisineObj) return null;
-                return (
-                  <Link
-                    key={cuisineObj.id}
-                    to={`/guide/${currentCity.slug}/${cuisineObj.id}`}
-                    className="group flex flex-col items-center justify-center p-8 bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-[2rem] transition-all hover:border-blue-400 dark:hover:border-dark-primary hover:bg-blue-50/30 dark:hover:bg-dark-primary/5 hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1"
-                  >
+                const hasCuratedRecs = cityRecommendations.some(
+                  (r) => r.cuisine.toLowerCase() === cuisineObj.name.toLowerCase()
+                );
+                const cardClassName = "group flex flex-col items-center justify-center p-8 bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-[2rem] transition-all hover:border-blue-400 dark:hover:border-dark-primary hover:bg-blue-50/30 dark:hover:bg-dark-primary/5 hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1";
+                const cardInner = (
+                  <>
                     <span className="text-5xl mb-4 group-hover:scale-125 transition-transform duration-500">{cuisineObj.emoji}</span>
                     <span className="text-lg font-black text-slate-800 dark:text-dark-text text-center leading-tight mb-2">{cuisineObj.name}</span>
                     <ArrowRight className="w-5 h-5 text-slate-300 group-hover:text-blue-500 group-hover:translate-x-1 transition-all" />
+                  </>
+                );
+                return hasCuratedRecs ? (
+                  <Link
+                    key={cuisineObj.id}
+                    to={`/guide/${currentCity.slug}/${cuisineObj.id}`}
+                    className={cardClassName}
+                  >
+                    {cardInner}
                   </Link>
+                ) : (
+                  <button
+                    key={cuisineObj.id}
+                    type="button"
+                    onClick={() => handleSearch(currentCity.name, cuisineObj.name)}
+                    className={cardClassName}
+                  >
+                    {cardInner}
+                  </button>
                 );
               })}
             </div>
